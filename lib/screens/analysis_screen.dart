@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import '../components/feature_parts.dart';
+import '../components/app_icons.dart';
+import '../components/record_photo.dart';
 import '../models/health_record.dart';
+import '../services/photo_analysis_service.dart';
+import '../services/ui_error.dart';
 import '../state/demo_store.dart';
 import '../components/screen_parts.dart';
 import '../theme/app_theme.dart';
@@ -14,140 +19,170 @@ class AnalysisScreen extends StatefulWidget {
 
 class _AnalysisScreenState extends State<AnalysisScreen> {
   late final record = widget.draft.copy();
-  Widget field(
-    String title,
-    String value,
-    List<String> options,
-    ValueChanged<String> change,
-  ) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: SurfaceCard(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
-      child: Row(
-        children: [
-          Expanded(child: Text(title, style: AppTheme.text(12))),
-          DropdownButton<String>(
-            value: value,
-            underline: const SizedBox(),
-            style: AppTheme.text(11),
-            borderRadius: BorderRadius.circular(12),
-            items: options
-                .map((v) => DropdownMenuItem(value: v, child: Text(v)))
-                .toList(),
-            onChanged: (v) {
-              if (v != null) setState(() => change(v));
-            },
-          ),
-        ],
-      ),
-    ),
-  );
+  bool busy = false;
+  Future<void> reanalyze() async {
+    if (busy) return;
+    if (!DemoScope.of(context).isCloud) {
+      setState(() {
+        record.color = '노란색 계열';
+        record.solid = record.foam = '있음';
+        record.red = '없음';
+      });
+      return;
+    }
+    setState(() => busy = true);
+    try {
+      final result = record.copy();
+      await PhotoAnalysisService().analyze(result);
+      if (mounted) {
+        setState(() {
+          record.color = result.color;
+          record.solid = result.solid;
+          record.foam = result.foam;
+          record.red = result.red;
+          record.analysis = result.analysis;
+        });
+      }
+    } catch (error) {
+      if (mounted) showSaveError(context, error);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> save() async {
+    if (busy) return;
+    final store = DemoScope.of(context);
+    setState(() => busy = true);
+    try {
+      await store.save(record.copy()..featuresConfirmed = store.isCloud);
+      if (!mounted) return;
+      if (store.lastWarning != null) {
+        showSaveError(context, FormatException(store.lastWarning!));
+      }
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        '/detail',
+        (route) => route.isFirst,
+        arguments: record.id,
+      );
+    } catch (error) {
+      if (mounted) showSaveError(context, error);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  bool photoOpen = false;
+
   @override
   Widget build(BuildContext context) => AppPage(
-    title: 'AI 사진 분석 결과',
-    trailing: hint('2 / 2'),
-    children: [
-      Stack(
-        children: [
-          const PhotoPlaceholder(label: '업로드한 구토 사진'),
-          Positioned(
-            right: 12,
-            top: 8,
-            child: TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('사진 변경'),
-            ),
+    title: 'AI 분석 결과',
+    trailing: headerNote('2 / 2'),
+    gap: 22,
+    padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+    footer: Row(
+      children: [
+        Expanded(
+          child: ActionButton(
+            busy ? '분석 중…' : '다시 분석',
+            secondary: true,
+            onPressed: busy ? null : reanalyze,
           ),
-        ],
-      ),
-      gap(24),
-      Row(
-        children: [
-          const Icon(Icons.check_circle, color: AppColors.sage, size: 22),
-          const SizedBox(width: 10),
-          Text('관찰된 특징', style: AppTheme.text(18, weight: FontWeight.w700)),
-        ],
-      ),
-      gap(8),
-      hint('잘못 분석된 항목은 직접 수정할 수 있어요.'),
-      gap(8),
-      Text(
-        '시연용 예시 결과 · 실제 AI 분석이 아닙니다.',
-        style: AppTheme.text(11, color: AppColors.sage),
-      ),
-      gap(16),
-      field('전체 색상', record.color, [
-        '노란색 계열',
-        '갈색 계열',
-        '흰색 계열',
-        '기타',
-      ], (v) => record.color = v),
-      field('고형물', record.solid, ['있음', '없음'], (v) => record.solid = v),
-      field('거품', record.foam, ['있음', '없음'], (v) => record.foam = v),
-      field('붉은 영역', record.red, ['있음', '없음'], (v) => record.red = v),
-      gap(12),
-      SurfaceCard(
-        color: AppColors.pink,
-        child: Row(
-          children: [
-            const Icon(Icons.info_outline, color: AppColors.muted, size: 18),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'AI 결과는 질병 진단이 아닌 기록을 위한 참고 정보예요.',
-                    style: AppTheme.text(11),
-                  ),
-                  gap(6),
-                  hint('이상 증상이 지속되면 동물병원에 문의해 주세요.'),
-                ],
-              ),
-            ),
-          ],
         ),
-      ),
-      gap(24),
-      Row(
+        const SizedBox(width: 8),
+        Expanded(
+          flex: 2,
+          child: ActionButton('이대로 저장', onPressed: busy ? null : save),
+        ),
+      ],
+    ),
+    children: [
+      // 분석한 사진은 접어 두고, 눌렀을 때만 크게 보여준다
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: ActionButton(
-              '다시 분석',
-              secondary: true,
-              onPressed: () {
-                setState(() {
-                  record.color = '노란색 계열';
-                  record.solid = '있음';
-                  record.foam = '있음';
-                  record.red = '없음';
-                });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('시연용 예시 결과로 초기화했어요.')),
-                );
-              },
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 4, 12, 4),
+            decoration: BoxDecoration(
+              color: AppColors.fillSoft,
+              borderRadius: BorderRadius.circular(AppRadius.card),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Semantics(
+                    button: true,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(AppRadius.input),
+                      onTap: () => setState(() => photoOpen = !photoOpen),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                photoOpen ? '사진 접기' : '분석한 사진 확인하기',
+                                style: AppType.body2.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            RotatedBox(
+                              quarterTurns: photoOpen ? 2 : 0,
+                              child: AppIcon(
+                                AppIcons.chevronDown,
+                                color: AppColors.textSecondary,
+                                size: 18,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                textLink('변경', busy ? null : () => Navigator.pop(context)),
+              ],
             ),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            flex: 2,
-            child: ActionButton(
-              '수정한 내용으로 저장',
-              onPressed: () {
-                DemoScope.of(context).save(record);
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/similar',
-                  (r) => r.isFirst,
-                  arguments: record.id,
-                );
-              },
+          if (photoOpen) ...[
+            const SizedBox(height: 14),
+            RecordPhoto(record: record, height: 200),
+          ],
+        ],
+      ),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('관찰된 특징', style: AppType.h3),
+          const SizedBox(height: 2),
+          Text(
+            DemoScope.of(context).isCloud
+                ? 'AI가 제안한 값이에요 · 틀린 줄만 눌러서 고쳐요'
+                : '예시 값이에요 · 틀린 줄만 눌러서 고쳐요',
+            style: AppType.h6.copyWith(
+              fontWeight: FontWeight.w400,
+              color: AppColors.textSecondary,
             ),
+          ),
+          const SizedBox(height: 12),
+          // 저장 전까지는 이 화면 초안에만 반영
+          FeatureList(
+            record: record,
+            onEdit: busy
+                ? null
+                : (f) async {
+                    final v = await pickFeature(context, record, f);
+                    if (v != null && mounted) {
+                      setState(() => applyFeature(record, f, v));
+                    }
+                  },
           ),
         ],
       ),
-      gap(12),
-      Center(child: hint('저장 후 유사한 과거 기록을 찾아드려요.')),
+      const InfoNote('AI 결과는 진단이 아닌 기록을 돕는 참고 정보예요. 증상이 계속되면 동물병원에 문의해 주세요.'),
     ],
   );
 }

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>일상 기록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input:focus,textarea:focus{outline:none;border-color:#FD6B22 !important}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Add.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">일상 기록</div>
+    <span></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 26px 20px 20px; display: flex; flex-direction: column; gap: 24px">
+
+    <div role="radiogroup" aria-label="무엇을 했나요" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{kinds}}" as="k" hint-placeholder-count="4">
+        <button onClick="{{k.pick}}" role="radio" aria-checked="{{k.on}}" style="border-radius: 16px; padding: 12px 4px 10px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; background: {{k.tile}}; border: {{k.border}}; box-shadow: {{k.shadow}}; color: #1B1D21">
+          <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: {{k.icon}}"></span>
+          <span style="font-size: 13px; font-weight: {{k.weight}}">{{k.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div>
+      <div style="font-size: 12px; font-weight: 500; color: #76777A; margin: 0 0 6px 4px">날짜</div>
+      <div style="height: 48px; border-radius: 12px; background: #F4F4F4; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; font-size: 15px; font-weight: 500">11월 11일 (수) · 오후 7:10
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#76777A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </div>
+    </div>
+
+    <sc-if value="{{isWalk}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span>
+            <span style="display: block; font-size: 16px; font-weight: 700">걸은 시간</span>
+            <span style="display: block; font-size: 12px; color: #76777A">5분씩 바뀌어요</span>
+          </span>
+          <span style="display: flex; align-items: center; gap: 14px">
+            <button onClick="{{minus}}" aria-label="5분 줄이기" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F4F4F4; font-size: 22px; line-height: 1; cursor: pointer; color: #1B1D21">−</button>
+            <span style="min-width: 64px; text-align: center; font-size: 22px; font-weight: 700">{{mins}}<span style="font-size: 14px; font-weight: 500">분</span></span>
+            <button onClick="{{plus}}" aria-label="5분 늘리기" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F4F4F4; font-size: 22px; line-height: 1; cursor: pointer; color: #1B1D21">+</button>
+          </span>
+        </div>
+        <section>
+          <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">산책할 때 어땠나요?</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{walkMoods}}" as="w" hint-placeholder-count="3">
+              <button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="height: 40px; padding: 0 16px; border-radius: 10px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{w.bg}}; color: {{w.fg}}; border: {{w.border}}; font-weight: {{w.weight}}">{{w.label}}</button>
+            </sc-for>
+          </div>
+        </section>
+        <section>
+          <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">배변 <span style="font-size: 13px; font-weight: 400; color: #76777A">· 여러 개 가능</span></h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{potty}}" as="w" hint-placeholder-count="3">
+              <button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="height: 40px; padding: 0 16px; border-radius: 10px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{w.bg}}; color: {{w.fg}}; border: {{w.border}}; font-weight: {{w.weight}}">{{w.label}}</button>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isWeight}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="background: #F7F7F8; border-radius: 20px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+          <span style="display: flex; align-items: center; gap: 18px">
+            <button onClick="{{wMinus}}" aria-label="0.1kg 줄이기" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #fff; font-size: 22px; cursor: pointer; color: #1B1D21; box-shadow: 0 2px 8px rgba(27,29,33,0.08)">−</button>
+            <span style="font-size: 44px; font-weight: 700; letter-spacing: -1px">{{kg}}<span style="font-size: 18px; font-weight: 500; margin-left: 4px">kg</span></span>
+            <button onClick="{{wPlus}}" aria-label="0.1kg 늘리기" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #fff; font-size: 22px; cursor: pointer; color: #1B1D21; box-shadow: 0 2px 8px rgba(27,29,33,0.08)">+</button>
+          </span>
+          <span style="font-size: 13px; color: #76777A">지난번 5.6kg (11월 8일) · <b style="color: {{diffColor}}">{{diff}}</b></span>
+        </div>
+        <section>
+          <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">어디서 쟀나요?</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{places}}" as="w" hint-placeholder-count="2">
+              <button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="height: 40px; padding: 0 16px; border-radius: 10px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{w.bg}}; color: {{w.fg}}; border: {{w.border}}; font-weight: {{w.weight}}">{{w.label}}</button>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isGroom}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <section>
+          <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">무엇을 했나요? <span style="font-size: 13px; font-weight: 400; color: #76777A">· 여러 개 가능</span></h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{groomItems}}" as="w" hint-placeholder-count="4">
+              <button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="height: 40px; padding: 0 16px; border-radius: 10px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{w.bg}}; color: {{w.fg}}; border: {{w.border}}; font-weight: {{w.weight}}">{{w.label}}</button>
+            </sc-for>
+          </div>
+        </section>
+        <div role="radiogroup" aria-label="어디서" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #F4F4F4; border-radius: 14px; padding: 4px">
+          <sc-for list="{{groomWhere}}" as="w" hint-placeholder-count="2">
+            <button onClick="{{w.pick}}" role="radio" aria-checked="{{w.on}}" style="height: 42px; border-radius: 11px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{w.bg}}; color: {{w.fg}}; border: {{w.border}}; font-weight: {{w.weight}}">{{w.label}}</button>
+          </sc-for>
+        </div>
+        <div>
+          <label for="gcost" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">금액 · 지출에 자동 합산</label>
+          <div style="display: flex; align-items: center; height: 52px; border-radius: 12px; border: 1px solid #E8E8E9; padding: 0 14px">
+            <input id="gcost" value="35,000" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; font-weight: 700; color: #1B1D21; background: transparent">
+            <span style="font-size: 15px; color: #76777A">원</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isOther}}" hint-placeholder-val="{{false}}">
+      <div>
+        <label for="title" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">무엇을 했나요?</label>
+        <input id="title" placeholder="예: 애견카페, 목욕, 새 장난감" style="width: 100%; box-sizing: border-box; height: 52px; border-radius: 12px; border: 1px solid #E8E8E9; padding: 0 14px; font-size: 15px; color: #1B1D21">
+      </div>
+    </sc-if>
+
+    <div>
+      <label for="memo" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">메모 · 선택</label>
+      <textarea id="memo" rows="2" placeholder="평소와 달랐던 점이 있었나요?" style="width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid #E8E8E9; padding: 14px; font-size: 15px; line-height: 1.6; color: #1B1D21; resize: none"></textarea>
+    </div>
+  </div>
+
+  <div style="padding: 12px 20px 26px; background: #fff">
+    <a href="Records.dc.html" style="display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 14px; background: #FD6B22; color: #fff; font-size: 16px; font-weight: 700">저장하기</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { kind: '산책', mins: 40, walkMood: '신나게', potty: { '소변': true, '대변': true }, kg: 5.7, place: '집에서',
+      groom: { '목욕': true, '발톱': true }, groomWhere: '미용실' };
+  }
+  chip(on) {
+    return on
+      ? { bg: '#FFF1E9', fg: '#E0571A', border: '1px solid #FEC4A7', weight: '700', on: 'true' }
+      : { bg: '#F4F4F4', fg: '#3A3D42', border: '1px solid transparent', weight: '500', on: 'false' };
+  }
+  seg(on) {
+    return on
+      ? { bg: '#fff', fg: '#FD6B22', border: '1px solid #FEC4A7', weight: '700', on: 'true' }
+      : { bg: 'transparent', fg: '#1B1D21', border: '1px solid transparent', weight: '500', on: 'false' };
+  }
+  renderVals() {
+    const ICON_BODY = {
+      walk: "<circle cx='13' cy='4.5' r='1.8'/><path d='M9 21l2.5-6 2.5 2.5V21M8 12l3-4.5 3.5 2L17 13M11.5 7.5L9.5 13'/>",
+      weight: "<rect x='3.5' y='4' width='17' height='16' rx='4'/><path d='M8.5 10a3.5 3.5 0 0 1 7 0M12 10l1.6-1.6'/>",
+      groom: "<circle cx='6' cy='7' r='2.5'/><circle cx='6' cy='17' r='2.5'/><path d='M8 8.5L20 18M8 15.5L20 6'/>",
+      etc: "<circle cx='6' cy='12' r='1.2'/><circle cx='12' cy='12' r='1.2'/><circle cx='18' cy='12' r='1.2'/>"
+    };
+    const iconBg = (name, color, bg) => 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + color + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" + ICON_BODY[name] + "</svg>") + '") center / 22px 22px no-repeat, ' + bg;
+    const k = this.state.kind;
+    const kinds = [['산책', 'walk'], ['체중', 'weight'], ['미용', 'groom'], ['기타', 'etc']].map(([label, ic]) => {
+      const on = k === label;
+      return { label, on: on ? 'true' : 'false', pick: () => this.setState({ kind: label }),
+        tile: on ? '#fff' : '#F7F7F8', border: on ? '1px solid #E8E8E9' : '1px solid transparent', shadow: on ? '0 6px 16px rgba(27,29,33,0.08)' : 'none',
+        weight: on ? '700' : '500', icon: iconBg(ic, on ? '#fff' : '#76777A', on ? '#4EBF67' : '#fff') };
+    });
+    const one = (list, key) => list.map((label) => ({ label, ...this.chip(this.state[key] === label), pick: () => this.setState({ [key]: label }) }));
+    const many = (list, key) => list.map((label) => {
+      const on = !!this.state[key][label];
+      return { label, ...this.chip(on), pick: () => this.setState({ [key]: { ...this.state[key], [label]: !on } }) };
+    });
+    const kg = Math.round(this.state.kg * 10) / 10;
+    const d = Math.round((kg - 5.6) * 10) / 10;
+    return {
+      kinds,
+      isWalk: k === '산책', isWeight: k === '체중', isGroom: k === '미용', isOther: k === '기타',
+      mins: this.state.mins,
+      minus: () => this.setState({ mins: Math.max(5, this.state.mins - 5) }),
+      plus: () => this.setState({ mins: this.state.mins + 5 }),
+      walkMoods: one(['신나게', '보통', '힘들어함'], 'walkMood'),
+      potty: many(['소변', '대변', '없음'], 'potty'),
+      kg: kg.toFixed(1),
+      diff: d === 0 ? '변화 없음' : (d > 0 ? '+' : '') + d.toFixed(1) + 'kg',
+      diffColor: d === 0 ? '#76777A' : '#1B1D21',
+      wMinus: () => this.setState({ kg: this.state.kg - 0.1 }),
+      wPlus: () => this.setState({ kg: this.state.kg + 0.1 }),
+      places: one(['집에서', '병원에서'], 'place'),
+      groomItems: many(['목욕', '털 깎기', '발톱', '귀 청소'], 'groom'),
+      groomWhere: ['미용실', '집에서'].map((label) => ({ label, ...this.seg(this.state.groomWhere === label), pick: () => this.setState({ groomWhere: label }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

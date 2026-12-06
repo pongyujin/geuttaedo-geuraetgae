@@ -1,0 +1,17 @@
+{
+  "CLAUDE_PROMPT.md": "41d10b74d3765915a1f9744fd7b5788e181af92acc4d8b88ed047c9915b04271",
+  "DESIGN_SPEC.md": "c61bf80bd7a7ef99260bfc5771e157c2db1ca77a405a4f5be0feaef414fefa59",
+  "PRESERVE_FUNCTIONS.md": "49975cfb7bb2c1ec1b20b79798e93561580c8110d74ed41eadc99d3678edeaba",
+  "PROJECT_CONTEXT.md": "2dd9fb88fec275de57ac2a4d3d0225887aeb2c8e4bad420c98cc831e6733c613",
+  "START_HERE.md": "405c85e831b8e19de885e28cff170aad047584dad8a4149076e5a5cd706c2f5c",
+  "design-tokens.json": "6543e0c0d36c8bb2b9b0797358134388c167531cf559d43504b181ef9192644f",
+  "prototype.html": "20fd865f4724c07ccd301388359761be8e3f42dc5f00a575704081eb85dde6a2",
+  "reference/prototype-fragment.html": "1bf64fcbc3b17a4daefd1abf8743323944cea3376c7ca22be2c4dd2b3bdfc5f2",
+  "screenshots/01-home.png": "ac8762d554f3d5c990ae5f80f126e731e389f8799f038742b84a327690cd2ec8",
+  "screenshots/02-record-detail.png": "1e4f20730688afb11b94f329b39b011c3309b3bb80105b6ed14403867c984b73",
+  "screenshots/03-color-selection.png": "25eddac569ce29844879a98819a8f217bf30638b7f8a5457b440b2b91148aac8",
+  "screenshots/04-feature-selection.png": "c3ed4a0ddc66bd4468812fffb4d5792079bec5bd874c0ca233b12887f8b0f357",
+  "screenshots/05-record-form.png": "2fd802ae42472a069fc1c4767c227db3c3905c53515d5c17962904b2e399f617",
+  "screenshots/06-save-complete.png": "fe043cdf61bc8e0794b07177140940699d898744d4f3f434554ec11ee165397b",
+  "screenshots/README.md": "ab9dee7508e91e7b76d4d55ad8c845da861fce0ef843f36e77fd2fdbb12a19dd"
+}

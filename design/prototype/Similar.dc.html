@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>유사 기록 결과</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Detail.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">비슷한 과거 기록</div>
+    <span style="justify-self: end; display: flex"><span aria-hidden="true" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z"></path></svg><span style="position: absolute; top: 10px; right: 11px; width: 7px; height: 7px; border-radius: 50%; background: #FD6B22; border: 1.5px solid #1B1D21"></span></span></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #F7F7F8; border-radius: 32px 32px 0 0; padding: 26px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="padding: 0 4px">
+      <div style="font-size: 12px; font-weight: 500; color: #76777A">지금 기록 · 11월 11일 오전 8:20</div>
+      <h1 style="margin: 4px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.4px">공복 구토와 비슷했던 날</h1>
+      <div style="display: flex; gap: 6px; margin-top: 10px">
+        <span style="height: 28px; padding: 0 10px; border-radius: 99px; background: #fff; display: inline-flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #E5C565"></span>노란색</span>
+        <span style="height: 28px; padding: 0 10px; border-radius: 99px; background: #fff; display: inline-flex; align-items: center; font-size: 13px">거품 있음</span>
+        <span style="height: 28px; padding: 0 10px; border-radius: 99px; background: #fff; display: inline-flex; align-items: center; font-size: 13px">공복</span>
+      </div>
+      <div style="margin-top: 10px; font-size: 13px; line-height: 20px; color: #76777A">사진이 있는 기록을 기준으로 비교했어요. 사진 없는 구토 기록 1개는 기록 탭에서 볼 수 있어요.</div>
+    </div>
+
+    <sc-for list="{{results}}" as="r" hint-placeholder-count="3">
+      <section style="background: #fff; border-radius: 20px; padding: 20px 20px 4px; box-shadow: 0 2px 10px rgba(27,29,33,0.05)">
+        <a href="Detail.dc.html" style="display: block; color: #1B1D21">
+          <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 18px; line-height: 26px; font-weight: 700">{{r.date}}</span><span style="flex: none; font-size: 13px; line-height: 20px; color: #76777A">{{r.rank}}위</span></span>
+          <span style="display: block; font-size: 13px; line-height: 20px; color: #76777A">{{r.time}}</span>
+        </a>
+        <div style="margin-top: 16px; font-size: 16px; line-height: 24px; font-weight: 700">{{r.total}}가지 중 <span style="color: #E0571A">{{r.count}}가지가 같아요</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px">
+          <sc-for list="{{r.same}}" as="x" hint-placeholder-count="3">
+            <span style="height: 28px; padding: 0 10px; border-radius: 99px; background: #F4F4F4; display: inline-flex; align-items: center; font-size: 13px">{{x.v}}</span>
+          </sc-for>
+        </div>
+        <sc-if value="{{r.hasDiff}}" hint-placeholder-val="{{true}}">
+          <div style="margin-top: 14px">
+            <div style="font-size: 14px; line-height: 22px; font-weight: 700">다른 점</div>
+            <sc-for list="{{r.diff}}" as="d" hint-placeholder-count="1">
+              <div style="display: flex; margin-top: 4px; font-size: 15px; line-height: 24px"><span style="width: 76px; flex: none; color: #76777A">{{d.label}}</span><b style="margin-right: 14px">그때 {{d.then}}</b><span style="color: #76777A">지금 {{d.now}}</span></div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div style="margin-top: 16px; padding: 14px 0; border-top: 1px solid #F1F1F2; border-bottom: 1px solid #F1F1F2">
+          <div style="font-size: 14px; line-height: 22px; font-weight: 700">그 무렵 있었던 일</div>
+          <sc-for list="{{r.events}}" as="e" hint-placeholder-count="2">
+            <div style="display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; font-size: 15px; line-height: 24px"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 8px; background: {{e.color}}"></span><span><b>{{e.when}}</b>&nbsp; {{e.title}}</span></div>
+          </sc-for>
+          <sc-if value="{{r.noAfter}}" hint-placeholder-val="{{false}}">
+            <div style="margin-top: 8px; font-size: 15px; line-height: 24px; color: #76777A">이후 5일 동안 남긴 기록이 없어요</div>
+          </sc-if>
+        </div>
+        <sc-if value="{{r.open}}" hint-placeholder-val="{{false}}">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
+            <div><div role="img" aria-label="지금 사진 (시안)" style="height: 110px; border-radius: 12px; background: #EFEFF1"></div><div style="font-size: 12px; color: #76777A; margin-top: 4px">지금</div></div>
+            <div><div role="img" aria-label="과거 사진 (시안)" style="height: 110px; border-radius: 12px; background: #EFEFF1"></div><div style="font-size: 12px; color: #76777A; margin-top: 4px">그때</div></div>
+          </div>
+        </sc-if>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+          <button onClick="{{r.toggle}}" aria-expanded="{{r.openAria}}" style="min-height: 44px; padding: 0; border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 700; color: #FD6B22; cursor: pointer">{{r.toggleLabel}}</button>
+          <a href="Detail.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: #1B1D21">이 기록 보기</a>
+        </div>
+      </section>
+    </sc-for>
+
+    <p style="margin: 2px 4px 0; font-size: 12px; line-height: 1.5; color: #76777A">같은 색 기록 중 사진과 특징이 가까운 순서예요. 순위는 확률이 아니에요.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null };
+  }
+  renderVals() {
+    const FOOD = '#BA58FE', HOSPITAL = '#3E8CFF', DAILY = '#4EBF67';
+    const data = [
+      { date: '10월 2일 · 공복 구토', time: '오전 7:50 · 사료 B',
+        same: ['노란색', '거품 있음', '고형물 없음', '붉은 영역 없음', '공복'], diff: [],
+        events: [
+          { when: '3일 전', title: '사료 A → B', color: FOOD },
+          { when: '다음 날', title: 'OO동물병원 · 위장약 3일', color: HOSPITAL },
+          { when: '4일 뒤', title: '컨디션 좋음', color: DAILY }
+        ], noAfter: false },
+      { date: '9월 14일 · 식사 후 구토', time: '오후 1:10 · 사료 A',
+        same: ['노란색', '고형물 없음', '붉은 영역 없음'],
+        diff: [{ label: '거품', then: '없음', now: '있음' }, { label: '식사', then: '식사 후', now: '공복' }],
+        events: [], noAfter: true },
+      { date: '8월 28일 · 공복 구토', time: '오전 8:00 · 사료 A',
+        same: ['노란색', '거품 있음', '붉은 영역 없음', '공복'],
+        diff: [{ label: '고형물', then: '있음', now: '없음' }],
+        events: [{ when: '전날', title: '새 간식 · 오리 육포', color: FOOD }], noAfter: true }
+    ];
+    const results = data.map((d, i) => {
+      const open = this.state.open === i;
+      return { ...d, rank: i + 1, open,
+        count: d.same.length, total: d.same.length + d.diff.length,
+        hasDiff: d.diff.length > 0,
+        same: d.same.map((v) => ({ v })),
+        openAria: open ? 'true' : 'false',
+        toggleLabel: open ? '사진 접기' : '사진으로 비교',
+        toggle: () => this.setState({ open: open ? null : i }) };
+    });
+    return { results };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<div id="gg-designs" class="viz-dotted-background" aria-label="그때도 그랬개 따뜻한 노트 시안">
+  <section aria-label="따뜻한 노트 디자인"><div class="gg-stage"><div class="gg-phone gg-warm" data-design="warm" aria-label="따뜻한 노트 시안"></div></div></section>
+</div>
+<style>
+#gg-designs{color-scheme:light;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#gg-designs *{box-sizing:border-box}
+#gg-designs .gg-stage{min-height:860px;padding:22px 12px 30px;display:flex;justify-content:center;align-items:flex-start}
+#gg-designs .gg-phone{--paper:#fff;--ink:#202832;--muted:#66717b;--line:#edf0f2;--soft:#f4f6f7;--accent:#283e46;--accent-soft:#e9f0ef;--round:16px;--speed:240ms;width:390px;max-width:100%;min-height:792px;background:var(--paper);color:var(--ink);border:1px solid #d9dedd;border-radius:34px;box-shadow:0 18px 50px #18232b12;position:relative;overflow:hidden;font-size:15px;line-height:1.55;isolation:isolate}
+#gg-designs .gg-warm{--paper:#F9F8F6;--ink:#303733;--muted:#69705e;--line:#e4e6d6;--soft:#f0f1e2;--accent:#5A7346;--accent-ink:#50663e;--button-ink:#fff;--accent-soft:#edf0e2;--round:20px;--speed:300ms}
+#gg-designs button,#gg-designs input,#gg-designs textarea{font:inherit}
+#gg-designs button{color:inherit;border:0;background:none;text-align:left;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background 160ms,transform 160ms,box-shadow 160ms}
+#gg-designs button:active{transform:scale(.973)}
+#gg-designs button:focus-visible{outline:3px solid #63866c;outline-offset:3px}
+#gg-designs .gg-icon{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+#gg-designs .gg-icon svg{width:100%;height:100%;stroke-width:1.8}
+#gg-designs .gg-status{display:flex;align-items:center;justify-content:space-between;padding:15px 25px 5px;font-size:12px;font-weight:600;letter-spacing:.2px}
+#gg-designs .gg-status span:last-child{display:flex;gap:6px}
+#gg-designs .gg-head{padding:17px 24px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#gg-designs .gg-brand{font-size:13px;font-weight:600;letter-spacing:-.3px;display:flex;gap:7px;align-items:center}
+#gg-designs .gg-brand .gg-icon{width:17px;height:17px;color:var(--accent)}
+#gg-designs .gg-demo{font-size:11px;color:var(--muted);background:var(--soft);padding:4px 8px;border-radius:20px;white-space:nowrap}
+#gg-designs .gg-view{padding:18px 24px 110px;animation:gg-enter var(--speed) cubic-bezier(.2,.7,.2,1);min-height:670px}
+#gg-designs h1,#gg-designs h2,#gg-designs p{margin:0}
+#gg-designs h1{font-size:29px;line-height:1.3;letter-spacing:-1.3px;font-weight:700}
+#gg-designs h2{font-size:18px;letter-spacing:-.5px;font-weight:650}
+#gg-designs .gg-sub{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.65}
+#gg-designs .gg-topline{display:flex;align-items:center;justify-content:space-between;margin:27px 0 17px}
+#gg-designs .gg-meta{font-size:12px;color:var(--muted)}
+#gg-designs .gg-pet{width:43px;height:43px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink,var(--accent));display:grid;place-items:center}
+#gg-designs .gg-title-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#gg-designs .gg-primary{min-height:54px;background:var(--accent);color:var(--button-ink,#fff);display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:14px 18px;border-radius:var(--round);font-weight:650;letter-spacing:-.3px}
+#gg-designs .gg-primary:hover{box-shadow:0 4px 14px #233e3720}
+#gg-designs .gg-primary:disabled{opacity:.65}
+#gg-designs .gg-secondary{min-height:48px;padding:10px 16px;border-radius:13px;background:var(--soft);display:flex;justify-content:center;align-items:center;gap:8px;width:100%;font-weight:600;font-size:14px}
+#gg-designs .gg-add{margin-top:24px}
+#gg-designs .gg-row{width:100%;display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+#gg-designs .gg-row-copy{flex:1;min-width:0}
+#gg-designs .gg-row-copy strong{display:block;font-size:16px;font-weight:600;letter-spacing:-.4px}
+#gg-designs .gg-row-copy small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+#gg-designs .gg-row>.gg-icon{color:var(--muted);width:16px}
+#gg-designs .gg-photo{background:var(--soft);border-radius:13px;position:relative;overflow:hidden;color:var(--muted);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;flex-shrink:0}
+#gg-designs .gg-thumb{width:66px;height:72px}
+#gg-designs .gg-thumb .gg-icon{width:23px;height:23px;opacity:.65}
+#gg-designs .gg-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#gg-designs .gg-photo span{font-size:12px}
+#gg-designs .gg-photo-lg{width:100%;height:210px;border-radius:19px}
+#gg-designs .gg-photo-lg .gg-icon{width:32px;height:32px;opacity:.5}
+#gg-designs .gg-warm .gg-photo{background:#eee9dc}
+#gg-designs .gg-featured{margin-top:27px;border-radius:23px;background:#fff;border:1px solid var(--line);padding:12px;box-shadow:0 5px 16px #4e533105}
+#gg-designs .gg-recent-date{display:flex;align-items:center;gap:11px;padding:9px 9px 0;color:var(--muted);font-size:12px}
+#gg-designs .gg-date-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;width:51px;height:57px;border-radius:13px;background:var(--soft);font-size:10px;color:var(--muted);line-height:1.25}
+#gg-designs .gg-date-tile strong{font-size:25px;font-weight:600;color:var(--ink)}
+#gg-designs .gg-home-tags{display:flex;gap:6px;margin-top:13px}
+#gg-designs .gg-home-tag{font-size:11px;padding:4px 8px;background:var(--soft);border-radius:7px;color:var(--muted)}
+#gg-designs .gg-featured .gg-photo-lg{height:174px;border-radius:15px}
+#gg-designs .gg-featured-copy{padding:15px 9px 9px}
+#gg-designs .gg-featured-copy .gg-title-row{margin-top:6px}
+#gg-designs .gg-featured-copy strong{font-size:18px;font-weight:650}
+#gg-designs .gg-note{font-size:13px;color:var(--muted);margin-top:9px}
+#gg-designs .gg-date-col{width:35px;color:var(--muted);font-size:11px;line-height:1.5}
+#gg-designs .gg-date-col b{display:block;font-size:22px;font-weight:500;color:var(--ink)}
+#gg-designs .gg-warm .gg-row{padding:13px 0}
+#gg-designs .gg-warm .gg-thumb{width:48px;height:54px;border-radius:12px}
+#gg-designs .gg-nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:8px;padding:12px 18px 21px;background:var(--paper);border-top:1px solid var(--line);z-index:3}
+#gg-designs .gg-nav button{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;min-height:44px;min-width:62px;font-size:11px;color:var(--muted);border-radius:10px}
+#gg-designs .gg-nav .gg-active{color:var(--accent-ink,var(--accent));font-weight:650}
+#gg-designs .gg-nav .gg-active .gg-icon{background:var(--accent-soft);box-sizing:content-box;padding:3px 13px;border-radius:16px}
+#gg-designs .gg-back{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;margin-left:-12px;border-radius:50%}
+#gg-designs .gg-bar-title{font-size:15px;font-weight:600;flex:1}
+#gg-designs .gg-text-action{font-size:14px;color:var(--accent-ink,var(--accent));padding:10px 0 10px 10px;min-height:44px;font-weight:600}
+#gg-designs .gg-detail-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 6px}
+#gg-designs .gg-date-title{font-size:23px;font-weight:650;letter-spacing:-.8px}
+#gg-designs .gg-badge{font-size:11px;color:var(--accent-ink,var(--accent));background:var(--accent-soft);padding:4px 8px;border-radius:7px;display:inline-flex;gap:4px;align-items:center}
+#gg-designs .gg-detail-group{margin-top:26px}
+#gg-designs .gg-detail-group h2{font-size:16px;margin-bottom:12px}
+#gg-designs .gg-detail-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;gap:14px}
+#gg-designs .gg-detail-row>span{color:var(--muted)}
+#gg-designs .gg-readable{padding-top:12px}
+#gg-designs .gg-record-heading{margin:0 0 20px}
+#gg-designs .gg-record-heading h1{font-size:27px;letter-spacing:-1px;line-height:1.35}
+#gg-designs .gg-record-time{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:15px;color:#58625a}
+#gg-designs .gg-record-time .gg-icon{width:16px;height:16px}
+#gg-designs .gg-readable .gg-photo-lg{height:175px;border-radius:17px;background:#eceee9}
+#gg-designs .gg-readable-section{margin-top:27px}
+#gg-designs .gg-readable-section h2{font-size:19px;line-height:1.4;letter-spacing:-.5px;margin:0}
+#gg-designs .gg-section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+#gg-designs .gg-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#gg-designs .gg-feature-cell{background:#fff;border-radius:16px;padding:15px 16px;min-height:93px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;width:100%;box-shadow:0 1px 0 #272f2406;text-align:left}
+#gg-designs .gg-feature-label{color:#59635b;font-size:14px;font-weight:400;display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
+#gg-designs .gg-feature-label .gg-icon{width:15px;height:15px;color:var(--accent-ink)}
+#gg-designs .gg-feature-value{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:650;line-height:1.3;letter-spacing:-.7px}
+#gg-designs .gg-feature-value .gg-color-dot{width:19px;height:19px}
+#gg-designs .gg-context{background:#fff;border-radius:17px;padding:4px 17px}
+#gg-designs .gg-context-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-size:15px;gap:16px}
+#gg-designs .gg-context-item+ .gg-context-item{border-top:1px solid #eeefeb}
+#gg-designs .gg-context-item span{color:#59635b}
+#gg-designs .gg-context-item strong{font-size:16px;font-weight:600}
+#gg-designs .gg-memo-paper{margin-top:10px;padding:17px 18px;background:#fff;border-radius:17px;font-size:16px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+#gg-designs .gg-readable .gg-link-row{background:transparent;padding:17px 0;margin-top:16px;border-top:1px solid #e4e6df;border-radius:0;font-size:15px}
+#gg-designs .gg-section-edit{font-size:13px;color:var(--accent-ink);min-height:44px;padding:8px 0 8px 10px;font-weight:600}
+#gg-designs .gg-search-action{margin:21px 0 4px}
+#gg-designs .gg-search-action .gg-primary{min-height:58px;font-size:16px;gap:10px;border-radius:16px}
+#gg-designs .gg-search-caption{font-size:13px;line-height:1.6;color:#59635b;text-align:center;margin-top:9px}
+#gg-designs .gg-readable-bottom{padding-top:9px;padding-bottom:17px;border-top:1px solid #e9e8e3}
+#gg-designs .gg-readable-bottom .gg-secondary{background:transparent;color:#59635b;font-weight:500}
+#gg-designs .gg-value{display:flex;align-items:center;gap:8px;font-weight:500}
+#gg-designs .gg-color-dot{width:15px;height:15px;display:inline-block;flex-shrink:0;border-radius:50%;box-shadow:inset 0 0 0 1px #342b2026}
+#gg-designs .gg-swatch-yellow{background:#e9c454}
+#gg-designs .gg-swatch-brown{background:#956744}
+#gg-designs .gg-swatch-clear{background:linear-gradient(135deg,#fff 0 46%,#e2e6e6 47% 53%,#f8fbfb 54% 100%)}
+#gg-designs .gg-swatch-red{background:linear-gradient(135deg,#c85654,#e598a1)}
+#gg-designs .gg-color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+#gg-designs .gg-color-grid .gg-choice{display:flex;align-items:center;gap:10px;min-height:67px;padding:13px 11px;text-align:left}
+#gg-designs .gg-color-grid .gg-color-dot{width:26px;height:26px}
+#gg-designs .gg-color-check{margin-left:auto;display:flex;width:17px;height:17px;flex-shrink:0;opacity:0;color:var(--accent)}
+#gg-designs .gg-color-check .gg-icon{width:17px;height:17px}
+#gg-designs .gg-color-grid .gg-choice[aria-pressed=true] .gg-color-check{opacity:1}
+#gg-designs .gg-inline-edit{min-height:44px;width:100%;text-align:left;border-radius:8px}
+#gg-designs .gg-link-row{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--accent-soft);padding:17px 18px;border-radius:var(--round);gap:12px;margin-top:24px;font-size:14px;font-weight:600}
+#gg-designs .gg-bottom{position:absolute;bottom:0;left:0;right:0;background:var(--paper);padding:14px 24px 23px;border-top:1px solid var(--line);z-index:3}
+#gg-designs .gg-bottom .gg-fine{margin:9px 0 0;text-align:center;font-size:11px;color:var(--muted)}
+#gg-designs .gg-form-label{font-size:14px;font-weight:600;margin-bottom:10px;display:block}
+#gg-designs .gg-field{margin-top:23px}
+#gg-designs .gg-choice-row{display:flex;gap:8px;flex-wrap:wrap}
+#gg-designs .gg-choice{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 15px;font-size:14px;background:var(--paper)}
+#gg-designs .gg-choice[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink,var(--accent));border-color:var(--accent-ink,var(--accent));font-weight:600}
+#gg-designs textarea{resize:vertical;min-height:84px;width:100%;padding:14px;background:var(--soft);border:1px solid transparent;border-radius:14px;color:var(--ink);font-size:16px;line-height:1.5}
+#gg-designs textarea::placeholder{color:var(--muted)}
+#gg-designs .gg-upload{width:100%;height:145px;border-radius:18px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--muted);position:relative;overflow:hidden}
+#gg-designs .gg-upload img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gg-designs .gg-upload-label{position:relative;background:var(--paper);padding:5px 10px;border-radius:20px;font-size:12px}
+#gg-designs .gg-analysis-box{padding:15px;border-radius:15px;background:var(--accent-soft);color:var(--accent-ink,var(--accent));font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px}
+#gg-designs .gg-analysis-box small{display:block;font-size:12px;margin-top:3px;font-weight:400}
+#gg-designs .gg-loading-dots{display:flex;gap:4px}
+#gg-designs .gg-loading-dots span{width:5px;height:5px;border-radius:50%;background:currentColor;animation:gg-dot .9s infinite alternate}
+#gg-designs .gg-loading-dots span:nth-child(2){animation-delay:.15s}
+#gg-designs .gg-loading-dots span:nth-child(3){animation-delay:.3s}
+#gg-designs .gg-modal{position:absolute;inset:0;z-index:10;background:#17211b42;display:flex;align-items:flex-end;animation:gg-fade 180ms}
+#gg-designs .gg-sheet{background:var(--paper);width:100%;padding:12px 24px 27px;border-radius:25px 25px 0 0;animation:gg-sheet var(--speed) cubic-bezier(.2,.7,.2,1);box-shadow:0 -8px 40px #1d282b10}
+#gg-designs .gg-handle{width:33px;height:4px;background:var(--line);border-radius:10px;margin:0 auto 20px}
+#gg-designs .gg-sheet h2{font-size:21px;margin-bottom:5px}
+#gg-designs .gg-sheet .gg-choice-row{margin:22px 0}
+#gg-designs .gg-sheet .gg-choice{flex:1;text-align:center}
+#gg-designs .gg-success{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:90px;gap:18px}
+#gg-designs .gg-success-mark{width:82px;height:82px;background:var(--accent-soft);color:var(--accent-ink,var(--accent));border-radius:50%;display:grid;place-items:center;animation:gg-confirm 360ms cubic-bezier(.2,.8,.3,1)}
+#gg-designs .gg-success-mark .gg-icon{width:37px;height:37px}
+#gg-designs .gg-receipt{width:100%;text-align:left;background:var(--soft);border-radius:var(--round);padding:18px;margin-top:15px}
+#gg-designs .gg-toast{position:absolute;bottom:107px;left:20px;right:20px;background:var(--ink);color:var(--paper);padding:13px 17px;border-radius:15px;font-size:13px;z-index:15;animation:gg-enter 200ms}
+#gg-designs .gg-warm h1{letter-spacing:-1.2px}
+#gg-designs .gg-warm .gg-view{padding-top:16px}
+#gg-designs .gg-warm .gg-sub{max-width:230px}
+#gg-designs .gg-file{display:none}
+@keyframes gg-enter{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gg-sheet{from{transform:translateY(80%)}to{transform:translateY(0)}}
+@keyframes gg-fade{from{opacity:0}to{opacity:1}}
+@keyframes gg-confirm{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@keyframes gg-dot{from{opacity:.25;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
+@media(max-width:400px){#gg-designs .gg-stage{padding:12px 0 24px;min-height:850px}#gg-designs .gg-phone{border-radius:24px}#gg-designs .gg-view{padding-left:19px;padding-right:19px}#gg-designs .gg-head{padding-left:19px;padding-right:19px}#gg-designs h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){#gg-designs *,#gg-designs *::before,#gg-designs *::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('gg-designs');
+ const saved=window.openai?.widgetState?.modelContent||{};
+ const shared={photo:null};
+ const records=[{day:'4',date:'11월 4일',time:'오전 8:20',title:'아침 식사 전 구토',meal:'공복',memo:'평소처럼 산책했어요.'},{day:'1',date:'11월 1일',time:'오후 3:10',title:'간식 먹은 뒤 구토',meal:'식사 후',memo:'새 간식을 조금 먹었어요.'},{day:'26',date:'10월 26일',time:'오전 7:40',title:'아침 식사 전 구토',meal:'공복',memo:'이후 식사는 잘했어요.'}];
+ const icon=n=>`<span class="gg-icon"><i data-lucide="${n}" aria-hidden="true"></i></span>`;
+ const swatch=color=>`<span class="gg-color-dot gg-swatch-${({'노란색':'yellow','갈색':'brown','흰색·투명':'clear','붉은색·분홍':'red'})[color]||'yellow'}" aria-hidden="true"></span>`;
+ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const mounted=[];
+ function persist(){if(!window.openai?.setWidgetState)return;window.openai.setWidgetState({modelContent:{designs:mounted.map(x=>({name:x.name,color:x.state.color,foam:x.state.foam,solid:x.state.solid,red:x.state.red,meal:x.state.meal,screen:x.state.screen}))},privateContent:null}).catch(()=>{});}
+ function icons(){if(globalThis.lucide)lucide.createIcons({attrs:{width:20,height:20}});}
+ root.querySelectorAll('[data-design]').forEach(phone=>{
+  const warm=phone.dataset.design==='warm',name=warm?'따뜻한 노트':'또렷한 기록';
+  const prior=saved.designs?.find(x=>x.name===name);
+  const state={screen:'detail',color:prior?.color||'노란색',foam:prior?.foam||'있음',solid:prior?.solid||'없음',red:prior?.red||'없음',featuresEdited:false,meal:prior?.meal||'공복',memo:'',index:0,analyzed:false,busy:false};
+  const design={phone,state,name};mounted.push(design);
+  const photo=(large=false)=>`<div class="gg-photo ${large?'gg-photo-lg':'gg-thumb'}">${shared.photo?`<img src="${shared.photo}" alt="선택한 사진 미리보기">`:`${icon('image')}${large?'<span>사진 미리보기</span>':''}`}</div>`;
+  const record=()=>records[state.index];
+  const featureLabels={color:'색상',foam:'거품',solid:'고형물',red:'붉은 영역'};
+  const featureSummary=()=>`${escape(state.color)} · 거품 ${state.foam} · 고형물 ${state.solid} · 붉은 영역 ${state.red}`;
+  const featureGrid=()=>`<div class="gg-feature-grid">${Object.entries(featureLabels).map(([field,label])=>`<button class="gg-feature-cell cursor-interaction" data-action="sheet" data-field="${field}" aria-label="${label} ${state[field]} 수정"><span class="gg-feature-label">${label}${icon('pencil')}</span><strong class="gg-feature-value">${field==='color'?swatch(state.color):''}${escape(state[field])}</strong></button>`).join('')}</div>`;
+
+  const top=(title,action='')=>`<div class="gg-head"><button class="gg-back cursor-interaction" data-action="back" aria-label="뒤로">${icon('arrow-left')}</button><span class="gg-bar-title">${title}</span>${action}</div>`;
+  const primary=(label,action,extra='')=>`<button class="gg-primary cursor-interaction" data-action="${action}" ${extra}>${label}</button>`;
+  const row=(r,i)=>`<button class="gg-row cursor-interaction" data-action="detail" data-index="${i}">${warm?`<span class="gg-date-col">${i===2?'10월':'11월'}<b>${r.day}</b></span>`:''}<span class="gg-row-copy"><strong>${r.title}</strong><small>${r.date} · ${r.time}</small></span>${icon('chevron-right')}</button>`;
+  function render(){
+   let content='';
+   const status=`<div class="gg-status"><span>9:41</span><span>${icon('signal')}${icon('battery-full')}</span></div>`;
+   if(state.screen==='list'){
+    content=`<div class="gg-head"><span class="gg-brand">${icon('paw-print')}그때도 그랬개</span><span class="gg-demo">시안 · 예시 기록</span></div><main class="gg-view"><div class="gg-title-row"><div><h1>${warm?'콩이의 하루를<br>차곡차곡.':'콩이의 기록'}</h1><p class="gg-sub">${warm?'작은 변화도 놓치지 않도록<br>사진과 함께 남겨요.':'사진과 메모로 남긴 작은 변화들'}</p></div><div class="gg-pet">${icon('dog')}</div></div>${warm?`<div class="gg-featured"><button class="cursor-interaction" style="padding:0;width:100%" data-action="detail" data-index="0"><div class="gg-recent-date"><span class="gg-date-tile">11월<strong>4</strong></span><span>가장 최근 기록<br>오전 8:20</span></div><div class="gg-featured-copy"><div class="gg-title-row"><strong>아침 식사 전 구토</strong>${icon('arrow-up-right')}</div><p class="gg-note">평소처럼 산책했어요.</p><div class="gg-home-tags"><span class="gg-home-tag">공복</span><span class="gg-home-tag">거품 ${state.foam}</span></div></div></button></div><div class="gg-topline"><h2>이전 기록</h2><span class="gg-meta">2건</span></div>${records.slice(1).map((r,i)=>row(r,i+1)).join('')}`:`<div class="gg-topline"><h2>최근 기록</h2><span class="gg-meta">전체 3건</span></div>${records.map(row).join('')}`}<div class="gg-add">${primary(icon('plus')+'새 기록 남기기','form')}</div></main><nav class="gg-nav" aria-label="주요 메뉴"><button class="gg-active cursor-interaction" data-action="home">${icon('notebook-pen')}기록</button><button class="cursor-interaction" data-action="new">${icon('circle-plus')}기록하기</button><button class="cursor-interaction" data-action="pet">${icon('dog')}콩이</button></nav>`;
+   }else if(state.screen==='detail'){
+    const r=record();content=`${top('기록 상세',`<button class="gg-text-action cursor-interaction" data-action="edit">수정</button>`)}<main class="gg-view gg-readable"><header class="gg-record-heading"><h1>${r.date}, 구토 기록</h1><p class="gg-record-time">${icon('clock-3')}${r.time}<span>·</span>콩이</p></header>${photo(true)}<section class="gg-readable-section" aria-label="관찰 특징"><div class="gg-section-head"><h2>관찰 특징</h2><span class="gg-meta">항목을 눌러 수정</span></div>${featureGrid()}</section><section class="gg-search-action" aria-label="유사 기록 검색">${primary(icon('search')+'비슷한 과거 기록 보기','similar')}<p class="gg-search-caption">이 사진과 비슷한 콩이의 이전 기록을 찾아요.</p></section><section class="gg-readable-section" aria-label="당시 상황"><div class="gg-section-head"><h2>당시 상황</h2></div><div class="gg-context"><div class="gg-context-item"><span>식사 상태</span><strong>${escape(state.featuresEdited?state.meal:r.meal)}</strong></div></div></section><section class="gg-readable-section" aria-label="보호자 메모"><h2>보호자 메모</h2><p class="gg-memo-paper">${escape(state.memo||r.memo)}</p></section></main><div class="gg-bottom gg-readable-bottom"><button class="gg-secondary cursor-interaction" data-action="home">${icon('arrow-left')}기록 목록으로</button></div>`;
+   }else if(state.screen==='form'){
+    content=`${top('새 기록')}<main class="gg-view"><h1>오늘은 어땠나요?</h1><p class="gg-sub">사진과 그때의 상황을 남겨요.</p><div class="gg-field"><button class="gg-upload cursor-interaction" data-action="upload">${shared.photo?`<img src="${shared.photo}" alt="선택한 사진">`:icon('camera')}<span class="gg-upload-label">${shared.photo?'사진 바꾸기':'사진 선택하기'}</span></button><input class="gg-file" type="file" accept="image/*" aria-label="시안에서 사용할 사진 선택"></div><div class="gg-field"><span class="gg-form-label">식사 상태</span><div class="gg-choice-row">${['공복','식사 후','모르겠어요'].map(m=>`<button class="gg-choice cursor-interaction" data-action="meal" data-value="${m}" aria-pressed="${state.meal===m}">${m}</button>`).join('')}</div></div><div class="gg-field"><label class="gg-form-label" for="gg-memo-${phone.dataset.design}">메모 <span class="gg-meta">선택</span></label><textarea id="gg-memo-${phone.dataset.design}" placeholder="먹은 음식이나 이후 상태를 적어요.">${escape(state.memo)}</textarea></div><section class="gg-readable-section" aria-label="관찰 특징 직접 입력"><div class="gg-section-head"><h2>관찰 특징</h2><span class="gg-meta">직접 선택할 수 있어요</span></div>${featureGrid()}</section>${state.analyzed?`<button class="gg-analysis-box cursor-interaction" style="width:100%;text-align:left" data-action="sheet"><span><strong>특징을 확인했어요</strong><small>${featureSummary()}</small></span>${icon('chevron-right')}</button>`:`<button class="gg-analysis-box cursor-interaction" style="width:100%;text-align:left" data-action="analyze" ${state.busy?'disabled':''}><span><strong>${state.busy?'사진의 특징을 정리하고 있어요':'사진의 특징도 함께 남길까요?'}</strong><small>${state.busy?'시안용 동작이에요':'AI 분석 없이도 기록할 수 있어요'}</small></span>${state.busy?'<span class="gg-loading-dots"><span></span><span></span><span></span></span>':icon('sparkles')}</button>`}</main><div class="gg-bottom">${primary('기록 저장하기','save',state.busy?'disabled':'')}<p class="gg-fine">시안에서만 동작하며 실제로 저장되지 않아요.</p></div>`;
+   }else if(state.screen==='success'){
+    content=`${top('기록 완료')}<main class="gg-view"><div class="gg-success"><div class="gg-success-mark">${icon('check')}</div><h1>잘 남겨뒀어요.</h1><p class="gg-sub">콩이의 작은 변화가<br>하나의 기록이 되었어요.</p><div class="gg-receipt"><span class="gg-meta">11월 4일 · ${escape(state.meal)}</span><div class="gg-title-row" style="margin-top:9px"><strong>새로운 구토 기록</strong>${icon('notebook-pen')}</div><p class="gg-note">${state.analyzed||state.featuresEdited?featureSummary():'사진과 당시 상황을 함께 남겼어요.'}</p></div></div></main><div class="gg-bottom">${primary('저장한 기록 보기','saved-detail')}<p class="gg-fine">시안용 저장 완료 화면이에요.</p></div>`;
+   }
+   phone.innerHTML=status+content;icons();
+  }
+  function toast(text){phone.querySelector('.gg-toast')?.remove();const el=document.createElement('div');el.className='gg-toast';el.setAttribute('role','status');el.textContent=text;phone.append(el);setTimeout(()=>el.remove(),2600);}
+  function sheet(field='color'){
+   if(phone.querySelector('.gg-modal'))return;
+   const label=featureLabels[field],isColor=field==='color';
+   const options=isColor?['노란색','갈색','흰색·투명','붉은색·분홍']:['있음','없음'];
+   const modal=document.createElement('div');modal.className='gg-modal';modal.innerHTML=`<section class="gg-sheet" role="dialog" aria-modal="true" aria-label="${label} 수정"><div class="gg-handle"></div><div class="gg-title-row"><h2>${isColor?'어떤 색에 가까운가요?':(field==='foam'?'거품이':field==='solid'?'고형물이':'붉은 영역이')+' 보이나요?'}</h2><button class="gg-back cursor-interaction" data-action="close-sheet" aria-label="닫기">${icon('x')}</button></div><p class="gg-sub">${isColor?'사진에서 보이는 색으로 바꿀 수 있어요.':'사진을 보고 직접 선택해 주세요.'}</p><div class="gg-color-grid">${options.map(c=>`<button class="gg-choice cursor-interaction" data-action="color" data-value="${c}" aria-pressed="${state[field]===c}">${isColor?swatch(c):icon(c==='있음'?'circle-check':'circle-minus')}<span>${c}</span><span class="gg-color-check">${icon('check')}</span></button>`).join('')}</div>${primary('선택한 값으로 확인','confirm-color')}</section>`;phone.append(modal);icons();modal.addEventListener('click',e=>{if(e.target===modal)closeSheet();});setTimeout(()=>modal.querySelector('[data-action="close-sheet"]')?.focus(),0);
+  }
+  function closeSheet(){phone.querySelector('.gg-modal')?.remove();phone.querySelector('[data-action="sheet"]')?.focus();}
+  let activeField='color',pendingColor=state.color;
+  phone.addEventListener('click',e=>{
+   const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+   const a=b.dataset.action;
+   if(a==='sheet'){activeField=b.dataset.field||'color';pendingColor=state[activeField];sheet(activeField);return;}
+   if(a==='close-sheet'){closeSheet();return;}
+   if(a==='color'){pendingColor=b.dataset.value;phone.querySelectorAll('[data-action="color"]').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));return;}
+   if(a==='confirm-color'){state[activeField]=pendingColor;state.featuresEdited=true;render();toast(featureLabels[activeField]+' 값을 바꿨어요.');persist();return;}
+   if(a==='upload'){phone.querySelector('input[type="file"]').click();return;}
+   if(a==='meal'){state.meal=b.dataset.value;render();persist();return;}
+   if(a==='pet'){toast('콩이 · 반려견 프로필 시안이에요.');return;}
+   if(a==='similar'){toast('이 시안에서는 화면과 조작감만 비교해요.');return;}
+   if(a==='analyze'){state.busy=true;render();setTimeout(()=>{state.busy=false;state.analyzed=true;if(state.screen==='form'){render();toast('예시 분석 완료. 네 항목 모두 직접 수정할 수 있어요.');}},1500);return;}
+   if(a==='save'){state.screen='success';}
+   else if(a==='detail'){state.index=Number(b.dataset.index)||0;state.screen='detail';}
+   else if(a==='saved-detail'){state.index=0;state.screen='detail';}
+   else if(a==='form'||a==='new'||a==='edit'){state.screen='form';}
+   else if(a==='back'||a==='home'){state.screen='list';}
+   render();persist();
+  });
+  phone.addEventListener('input',e=>{if(e.target.matches('textarea'))state.memo=e.target.value;});
+  phone.addEventListener('change',e=>{if(!e.target.matches('input[type="file"]'))return;const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('이미지 파일을 골라 주세요.');return;}const reader=new FileReader();reader.onload=()=>{shared.photo=reader.result;mounted.forEach(x=>x.render());};reader.readAsDataURL(file);});
+  phone.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+  design.render=render;render();
+  if(globalThis.Tweak){const settings={accent:warm?'#5A7346':'#283e46',radius:warm?20:16,motion:true};const tweak=new Tweak({container:phone,onChange:()=>{phone.style.setProperty('--accent',settings.accent);phone.style.setProperty('--round',settings.radius+'px');phone.style.setProperty('--speed',settings.motion?(warm?300:240)+'ms':'0ms');}});tweak.addColorPicker(settings,'accent',{label:'주요 버튼 색',reference:'--accent'});tweak.addSlider(settings,'radius',{label:'버튼 둥글기',min:8,max:26,step:2,unit:'px'});tweak.addToggle(settings,'motion',{label:'화면 전환 움직임'});}
+ });
+})();
+</script>

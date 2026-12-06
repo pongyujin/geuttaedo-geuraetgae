@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>가족과 함께 기록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input:focus,textarea:focus{outline:none;border-color:#FD6B22 !important}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Profile.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">가족과 함께 기록</div>
+    <span style="justify-self: end; display: flex"><span aria-hidden="true" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z"></path></svg><span style="position: absolute; top: 10px; right: 11px; width: 7px; height: 7px; border-radius: 50%; background: #FD6B22; border: 1.5px solid #1B1D21"></span></span></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 22px 20px 32px; display: flex; flex-direction: column; gap: 20px">
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #76777A">토리 기록을 가족과 함께 보고 남겨요. 가족 모두 기록을 남기고 고칠 수 있어요.</p>
+
+    <div>
+      <label for="me" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">가족에게 보일 내 이름</label>
+      <input id="me" value="언니" maxlength="12" style="width: 100%; box-sizing: border-box; height: 52px; border-radius: 12px; border: 1px solid #E8E8E9; background: #fff; padding: 0 14px; font-size: 15px; color: #1B1D21">
+    </div>
+
+    <section>
+      <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">토리 가족 {{count}}명</h2>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F1F1F2">
+          <span style="width: 36px; height: 36px; border-radius: 50%; background: #FFF1E9; color: #FD6B22; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">언</span>
+          <span style="flex: 1; font-size: 15px">언니 (나)</span>
+          
+        </div>
+      <sc-if value="{{momIn}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F1F1F2">
+          <span style="width: 36px; height: 36px; border-radius: 50%; background: #FFF1E9; color: #FD6B22; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">엄</span>
+          <span style="flex: 1; font-size: 15px">엄마</span>
+          <button onClick="{kickMom}" style="min-height: 44px; border: none; background: transparent; font-family: inherit; font-size: 13px; color: #76777A; cursor: pointer">내보내기</button>
+        </div>
+      </sc-if>
+    </section>
+
+    <sc-if value="{{noCode}}" hint-placeholder-val="{{false}}">
+      <button onClick="{{makeCode}}" style="min-height: 54px; border-radius: 14px; border: none; background: #FD6B22; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">가족 초대 코드 만들기</button>
+    </sc-if>
+    <sc-if value="{{hasCode}}" hint-placeholder-val="{{true}}">
+      <section style="background: #FFF1E9; border: 1px solid #FEC4A7; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 13px; color: #E0571A">초대 코드 · 3일 동안 쓸 수 있어요</span>
+        <span style="text-align: center; font-size: 32px; line-height: 42px; font-weight: 700; letter-spacing: 2px">K7PM-3XQ9</span>
+        <span style="display: flex; gap: 8px">
+          <button style="flex: 1; min-height: 48px; border-radius: 14px; border: 1px solid #E8E8E9; background: #fff; font-family: inherit; font-size: 15px; font-weight: 500; color: #1B1D21; cursor: pointer">복사</button>
+          <button style="flex: 1; min-height: 48px; border-radius: 14px; border: none; background: #FD6B22; color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">보내기</button>
+        </span>
+      </section>
+    </sc-if>
+
+    <hr style="border: none; border-top: 1px solid #E8E8E9; margin: 0">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 700">초대 코드를 받았나요?</h2>
+    <div>
+      <label for="code" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">초대 코드</label>
+      <input id="code" placeholder="ABCD-2345" maxlength="9" style="width: 100%; box-sizing: border-box; height: 52px; border-radius: 12px; border: 1px solid #E8E8E9; background: #fff; padding: 0 14px; font-size: 15px; color: #1B1D21; text-transform: uppercase">
+    </div>
+    <button style="min-height: 54px; border-radius: 14px; border: 1px solid #E8E8E9; background: #fff; font-family: inherit; font-size: 16px; font-weight: 700; color: #1B1D21; cursor: pointer">코드로 가족 되기</button>
+    <p style="margin: 0; text-align: center; font-size: 13px; color: #76777A">받은 코드를 넣으면 그 반려견이 반려견 목록에 생겨요</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { code: true, mom: true };
+  }
+  renderVals() {
+    return {
+      count: this.state.mom ? 2 : 1,
+      momIn: this.state.mom,
+      kickMom: () => this.setState({ mom: false }),
+      hasCode: this.state.code,
+      noCode: !this.state.code,
+      makeCode: () => this.setState({ code: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

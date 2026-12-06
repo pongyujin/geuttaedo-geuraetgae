@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>전체 기록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; padding: 30px 10px 20px; color: #fff">
+    <span></span>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">전체 기록</div>
+    <span style="justify-self: end"><span aria-hidden="true" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z"></path></svg><span style="position: absolute; top: 10px; right: 11px; width: 7px; height: 7px; border-radius: 50%; background: #FD6B22; border: 1.5px solid #1B1D21"></span></span></span>
+  </header>
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 26px 20px 30px">
+
+    <section aria-label="2026년 11월 달력">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px">
+        <div style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px">11월, 2026</div>
+        <div style="display: flex; gap: 8px">
+          <button aria-label="이전 달" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #fff; box-shadow: 0 2px 8px rgba(27,29,33,0.10); color: #1B1D21; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+          </button>
+          <button aria-label="다음 달" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #fff; box-shadow: 0 2px 8px rgba(27,29,33,0.10); color: #1B1D21; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 12px; font-weight: 500; color: #FD6B22; padding-bottom: 6px">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+          <button onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="height: 46px; border: none; background: transparent; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding: 2px 0 0; visibility: {{c.vis}}">
+            <span style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; background: {{c.bg}}; color: {{c.fg}}; font-weight: {{c.weight}}">{{c.day}}</span>
+            <span style="display: flex; gap: 2px; height: 5px">
+              <sc-for list="{{c.dots}}" as="dt" hint-placeholder-count="1">
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: {{dt.color}}"></span>
+              </sc-for>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: flex; gap: 6px; margin: 18px -20px 0; padding: 0 20px; overflow-x: auto">
+      <sc-for list="{{kinds}}" as="k" hint-placeholder-count="5">
+        <button onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 10px; font-family: inherit; font-size: 13px; cursor: pointer; background: {{k.bg}}; color: {{k.fg}}; border: {{k.border}}; font-weight: {{k.weight}}">{{k.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 22px; min-height: 40px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700">{{heading}}</h2>
+      <sc-if value="{{hasDay}}" hint-placeholder-val="{{false}}">
+        <button onClick="{{clearDay}}" style="min-height: 40px; border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 500; color: #FD6B22; cursor: pointer">이번 달 전체</button>
+      </sc-if>
+    </div>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <div style="margin-top: 8px">
+        <div style="font-size: 12px; font-weight: 500; color: #76777A; margin: 6px 0 2px">{{g.date}}</div>
+        <sc-for list="{{g.items}}" as="t" hint-placeholder-count="2">
+          <a href="Detail.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 10px 0; color: #1B1D21">
+            <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; flex: none; background: {{t.icon}}"></span>
+            <span style="flex: 1; min-width: 0">
+              <span style="display: block; font-size: 15px; font-weight: 700">{{t.title}}</span>
+              <span style="display: block; font-size: 13px; color: #76777A">{{t.kind}} · {{t.sub}}</span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A4A5A6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </a>
+        </sc-for>
+      </div>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+      <div style="margin-top: 24px; text-align: center; font-size: 15px; color: #76777A">이 날에 남긴 기록이 없어요</div>
+    </sc-if>
+  </div>
+
+  <nav aria-label="하단 메뉴" style="position: relative; z-index: 2; flex: none; height: 112px; box-sizing: border-box; display: flex; align-items: flex-start; padding: 40px 6px 0; background: #fff">
+    <svg aria-hidden="true" width="390" height="112" viewBox="0 0 390 112" style="position: absolute; left: 0; top: 0"><path d="M0 112 L0 56 Q0 34 22 34 L55.400000000000006 34 C81.4 34 75.4 0 119.4 0 C163.4 0 157.4 34 183.4 34 L368 34 Q390 34 390 56 L390 112 Z" fill="#1B1D21"></path></svg>
+    <a href="Main.dc.html" aria-label="홈" style="position: relative; flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; padding-top: 6px; box-sizing: border-box; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: #fff"><path d="M3.4 10.6l8-6.5a1 1 0 0 1 1.2 0l8 6.5c.25.2.4.5.4.8V19a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2v-7.6c0-.3.15-.6.4-.8z" fill="currentColor"></path></svg><span style="margin-top: 4px; line-height: 16px">홈</span></a>
+    <a href="Records.dc.html" aria-current="page" style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; color: #fff; font-size: 12px; font-weight: 500">
+      <span style="margin-top: -28px; width: 58px; height: 58px; border-radius: 50%; background: #fff; color: #FD6B22; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h7.2L19.5 8v11.5A2.5 2.5 0 0 1 17 22H7a2.5 2.5 0 0 1-2.5-2.5v-14A2.5 2.5 0 0 1 7 2.5z" fill="currentColor"></path><path d="M8.5 12.5h7M8.5 16.5h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg></span>
+      <span style="margin-top: 4px; line-height: 16px">기록</span>
+    </a>
+    <a href="Add.dc.html" aria-label="기록하기" style="position: relative; flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 500">
+      <span style="width: 44px; height: 32px; border-radius: 12px; background: #FD6B22; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+      <span style="margin-top: 2px; line-height: 16px">추가</span>
+    </a>
+    <a href="Search.dc.html" aria-label="찾기" style="position: relative; flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; padding-top: 6px; box-sizing: border-box; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: #fff"><path d="M5 4.5h14A2 2 0 0 1 21 6.5v9a2 2 0 0 1-2 2h-7.6L7 21v-3.5H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="currentColor"></path><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke="#1B1D21" stroke-width="2.4" stroke-linecap="round"></path></svg><span style="margin-top: 4px; line-height: 16px">찾기</span></a>
+    <a href="Profile.dc.html" aria-label="토리" style="position: relative; flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; padding-top: 6px; box-sizing: border-box; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: #fff"><g fill="currentColor"><ellipse cx="7" cy="9" rx="2" ry="2.6"></ellipse><ellipse cx="12" cy="6.5" rx="2" ry="2.6"></ellipse><ellipse cx="17" cy="9" rx="2" ry="2.6"></ellipse><path d="M12 11.5c-3 0-5.5 3.2-5.5 5.5 0 1.6 1.3 2.5 2.8 2.5 1.2 0 1.7-.6 2.7-.6s1.5.6 2.7.6c1.5 0 2.8-.9 2.8-2.5 0-2.3-2.5-5.5-5.5-5.5z"></path></g></svg><span style="margin-top: 4px; line-height: 16px">토리</span></a>
+    <span aria-hidden="true" style="position: absolute; bottom: 8px; left: 50%; width: 120px; height: 4px; margin-left: -60px; border-radius: 99px; background: #4A4D54"></span>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { day: 11, kind: '전체' };
+  }
+  renderVals() {
+    const C = { '건강 이상': '#FF4D4D', '병원·약': '#3E8CFF', '먹는 것': '#BA58FE', '일상': '#4EBF67', '메모': '#9A9DA3' };
+    const P = { '건강 이상': '#FFEDED', '병원·약': '#EAF2FF', '먹는 것': '#F6EAFF', '일상': '#E9F7EC', '메모': '#F4F4F4' };
+    const all = [
+      { day: 11, kind: '건강 이상', title: '공복 구토', ic: 'pulse', sub: '오전 8:20 · 노란색 · 거품' },
+      { day: 11, kind: '일상', title: '컨디션 좋음', ic: 'good', sub: '오후 6:00' },
+      { day: 10, kind: '일상', title: '산책 40분', ic: 'walk', sub: '오후 7:10' },
+      { day: 9, kind: '일상', title: '컨디션 별로', ic: 'bad', sub: '밥을 반만 먹음' },
+      { day: 8, kind: '병원·약', title: 'OO동물병원 · 피검사', ic: 'hospital', sub: '2주 뒤 재검' },
+      { day: 8, kind: '일상', title: '체중 5.6kg', ic: 'weight', sub: '병원에서 잼' },
+      { day: 5, kind: '먹는 것', title: '사료 변경 A → B', ic: 'food', sub: '오전 9:00' },
+      { day: 3, kind: '메모', title: '발톱 정리함', ic: 'memo', sub: '오후 9:00' },
+      { day: 2, kind: '일상', title: '미용', ic: 'groom', sub: '오후 2:00' }
+    ];
+    const ICON_BODY = {
+      pulse: "<path d='M3 12h4l2-5 4 10 2-5h6'/>",
+      hospital: "<rect x='3.5' y='3.5' width='17' height='17' rx='5'/><path d='M12 8v8M8 12h8'/>",
+      food: "<path d='M4 11h16a8 8 0 0 1-16 0z'/><path d='M9 7c0-1.5 1-2 1-3M14 7c0-1.5 1-2 1-3'/>",
+      walk: "<circle cx='13' cy='4.5' r='1.8'/><path d='M9 21l2.5-6 2.5 2.5V21M8 12l3-4.5 3.5 2L17 13M11.5 7.5L9.5 13'/>",
+      good: "<circle cx='12' cy='12' r='9'/><path d='M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5h.01M15 9.5h.01'/>",
+      bad: "<circle cx='12' cy='12' r='9'/><path d='M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2M9 9.5h.01M15 9.5h.01'/>",
+      weight: "<rect x='3.5' y='4' width='17' height='16' rx='4'/><path d='M8.5 10a3.5 3.5 0 0 1 7 0M12 10l1.6-1.6'/>",
+      groom: "<circle cx='6' cy='7' r='2.5'/><circle cx='6' cy='17' r='2.5'/><path d='M8 8.5L20 18M8 15.5L20 6'/>",
+      memo: "<path d='M5 5h14v10l-4 4H5z'/><path d='M9 10h6M9 13h4'/>"
+    };
+    const iconBg = (name, color, pale) => 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + color + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" + ICON_BODY[name] + "</svg>") + '") center / 22px 22px no-repeat, ' + pale;
+    const kindOk = (r) => this.state.kind === '전체' || r.kind === this.state.kind;
+    const today = 11, offset = 0, count = 30; // 2026년 11월 1일은 일요일
+    const cells = [];
+    for (let i = 0; i < 35; i++) {
+      const d = i - offset + 1;
+      const real = d >= 1 && d <= count;
+      const on = real && this.state.day === d;
+      const kinds = real ? [...new Set(all.filter((r) => r.day === d && kindOk(r)).map((r) => r.kind))].slice(0, 3) : [];
+      const isToday = d === today;
+      cells.push({
+        day: real ? d : '',
+        vis: real ? 'visible' : 'hidden',
+        on: on ? 'true' : 'false',
+        aria: real ? '11월 ' + d + '일' + (kinds.length ? ', 기록 있음' : '') : '빈 칸',
+        pick: () => { if (real) this.setState({ day: on ? null : d }); },
+        bg: on ? '#FD6B22' : (isToday ? '#FFF1E9' : 'transparent'),
+        fg: on ? '#fff' : (isToday ? '#FD6B22' : (d > today ? '#A4A5A6' : '#1B1D21')),
+        weight: on || isToday ? '700' : '500',
+        dots: kinds.map((k) => ({ color: C[k] }))
+      });
+    }
+    const kinds = ['전체', '건강 이상', '병원·약', '먹는 것', '일상'].map((label) => {
+      const on = this.state.kind === label;
+      return {
+        label, on: on ? 'true' : 'false',
+        pick: () => this.setState({ kind: label }),
+        bg: on ? '#FD6B22' : '#fff', fg: on ? '#fff' : '#1B1D21',
+        border: on ? '1px solid #FD6B22' : '1px solid #D1D2D3', weight: on ? '700' : '400'
+      };
+    });
+    const list = all.filter((r) => kindOk(r) && (this.state.day === null || r.day === this.state.day));
+    const groups = [];
+    list.forEach((r) => {
+      const date = r.day === today ? '오늘 · 11월 11일' : '11월 ' + r.day + '일';
+      let g = groups.find((x) => x.date === date);
+      if (!g) { g = { date, items: [] }; groups.push(g); }
+      g.items.push({ ...r, color: C[r.kind], pale: P[r.kind], icon: iconBg(r.ic, C[r.kind], P[r.kind]) });
+    });
+    return {
+      cells, kinds, groups,
+      empty: groups.length === 0,
+      hasDay: this.state.day !== null,
+      heading: this.state.day === null ? '11월 기록' : '11월 ' + this.state.day + '일',
+      clearDay: () => this.setState({ day: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

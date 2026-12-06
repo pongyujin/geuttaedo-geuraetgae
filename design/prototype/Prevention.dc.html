@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>예방 일정</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input:focus,textarea:focus{outline:none;border-color:#FD6B22 !important}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Profile.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">예방 일정</div>
+    <span style="justify-self: end; display: flex"></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 22px">
+
+    <sc-for list="{{items}}" as="p" hint-placeholder-count="4">
+      <section style="display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 18px; background: {{p.cardBg}}">
+        <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 14px; flex: none; background: {{p.icon}}"></span>
+        <span style="flex: 1; min-width: 0">
+          <span style="display: flex; align-items: center; gap: 6px">
+            <span style="font-size: 15px; font-weight: 700">{{p.name}}</span>
+            <span style="font-size: 11px; font-weight: 700; border-radius: 99px; padding: 2px 8px; background: {{p.ddayBg}}; color: {{p.ddayFg}}">{{p.dday}}</span>
+          </span>
+          <span style="display: block; font-size: 13px; color: #76777A; margin-top: 2px">{{p.line}}</span>
+        </span>
+        <sc-if value="{{p.todo}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{p.done}}" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #FEC4A7; background: #FFF1E9; color: #E0571A; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; flex: none">했어요</button>
+        </sc-if>
+        <sc-if value="{{p.justDone}}" hint-placeholder-val="{{false}}">
+          <span style="width: 28px; height: 28px; border-radius: 50%; background: #4EBF67; color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-label="완료"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        </sc-if>
+      </section>
+    </sc-for>
+
+    <sc-if value="{{addClosed}}" hint-placeholder-val="{{true}}">
+      <button onClick="{{toggleAdd}}" style="align-self: flex-start; height: 40px; padding: 0 14px; border-radius: 99px; border: none; background: #FFF1E9; color: #FD6B22; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>일정 추가
+      </button>
+    </sc-if>
+    <sc-if value="{{addOpen}}" hint-placeholder-val="{{false}}">
+      <section style="border: 1px solid #E8E8E9; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">새 일정</h2>
+          <button onClick="{{toggleAdd}}" style="border: none; background: transparent; font-family: inherit; font-size: 14px; color: #76777A; cursor: pointer; min-height: 36px">닫기</button>
+        </div>
+        <div>
+          <label for="pname" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">이름</label>
+          <input id="pname" placeholder="예: 진드기 약" style="width: 100%; box-sizing: border-box; height: 52px; border-radius: 12px; border: 1px solid #E8E8E9; padding: 0 14px; font-size: 15px; color: #1B1D21">
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 500; color: #76777A; margin: 0 0 8px 4px">얼마나 자주</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{cycles}}" as="c" hint-placeholder-count="5">
+              <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 40px; padding: 0 16px; border-radius: 10px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; border: {{c.border}}; font-weight: {{c.weight}}">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 500; color: #76777A; margin: 0 0 6px 4px">다음 날짜</div>
+          <div style="height: 48px; border-radius: 12px; background: #F4F4F4; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; font-size: 15px; font-weight: 500">12월 11일 (금)
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#76777A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 500; color: #76777A; margin: 0 0 6px 4px">미리 알림</div>
+          <div role="radiogroup" aria-label="미리 알림" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #F4F4F4; border-radius: 14px; padding: 4px">
+            <sc-for list="{{remind}}" as="r" hint-placeholder-count="3">
+              <button onClick="{{r.pick}}" role="radio" aria-checked="{{r.on}}" style="height: 40px; border-radius: 11px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{r.bg}}; color: {{r.fg}}; border: {{r.border}}; font-weight: {{r.weight}}">{{r.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{toggleAdd}}" style="height: 50px; border-radius: 14px; border: none; background: #FD6B22; color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">추가하기</button>
+      </section>
+    </sc-if>
+
+    <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #76777A">'했어요'를 누르면 다음 날짜가 주기에 맞춰 자동으로 잡혀요. 병원 기록에서 '접종 · 예방'을 고르면 여기에도 함께 체크돼요.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: {}, add: false, cycle: '매달', remind: '하루 전' };
+  }
+  renderVals() {
+    const ICON_BODY = {
+      pulse: "<path d='M3 12h4l2-5 4 10 2-5h6'/>",
+      hospital: "<rect x='3.5' y='3.5' width='17' height='17' rx='5'/><path d='M12 8v8M8 12h8'/>",
+      pill: "<rect x='4' y='9' width='16' height='6' rx='3' transform='rotate(-45 12 12)'/><path d='M9.2 9.2l5.6 5.6'/>",
+      syringe: "<path d='M14 4l6 6M17 7l-9 9-3 1 1-3 9-9M11 10l3 3M4 20l2-2'/>",
+      bug: "<ellipse cx='12' cy='13' rx='4.5' ry='6'/><path d='M12 7V4M8 9L5 7M16 9l3-2M7.5 14H4M16.5 14H20M8 18l-2.5 2M16 18l2.5 2'/>",
+      food: "<path d='M4 11h16a8 8 0 0 1-16 0z'/><path d='M9 7c0-1.5 1-2 1-3M14 7c0-1.5 1-2 1-3'/>",
+      doc: "<path d='M7 3h7l4 4v14H7z'/><path d='M10 12h5M10 16h5M14 3v4h4'/>",
+      spark: "<path d='M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6'/>",
+      bell: "<path d='M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z'/>"
+    };
+    const iconBg = (name, color, pale) => 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + color + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" + ICON_BODY[name] + "</svg>") + '") center / 22px 22px no-repeat, ' + pale;
+    const chip = (on) => on
+      ? { bg: '#FFF1E9', fg: '#E0571A', border: '1px solid #FEC4A7', weight: '700', on: 'true' }
+      : { bg: '#F4F4F4', fg: '#3A3D42', border: '1px solid transparent', weight: '500', on: 'false' };
+    const seg = (on) => on
+      ? { bg: '#fff', fg: '#FD6B22', border: '1px solid #FEC4A7', weight: '700', on: 'true' }
+      : { bg: 'transparent', fg: '#1B1D21', border: '1px solid transparent', weight: '500', on: 'false' };
+    const base = [
+      { key: 'hw', name: '심장사상충 약', ic: 'pill', cycle: '매달', last: '10월 14일', next: '11월 14일', dday: 'D-3', soon: true, after: '12월 14일' },
+      { key: 'worm', name: '구충제', ic: 'bug', cycle: '3개월마다', last: '9월 1일', next: '12월 1일', dday: 'D-20', soon: false, after: '2027년 3월 1일', by: '엄마' },
+      { key: 'dhppl', name: '종합백신', ic: 'syringe', cycle: '매년', last: '2026년 3월 2일', next: '2027년 3월 2일', dday: 'D-110', soon: false, after: '2028년 3월 2일' },
+      { key: 'rabies', name: '광견병', ic: 'syringe', cycle: '매년', last: '2026년 4월 10일', next: '2027년 4월 10일', dday: 'D-149', soon: false, after: '2028년 4월 10일' }
+    ];
+    const items = base.map((p) => {
+      const d = !!this.state.done[p.key];
+      return {
+        ...p, todo: !d, justDone: d,
+        line: d ? '다음 ' + p.after + ' · ' + p.cycle : '다음 ' + p.next + ' · ' + p.cycle + ' · 지난번 ' + p.last + (p.by ? ' · ' + p.by + ' 기록' : ''),
+        dday: d ? '완료' : p.dday,
+        ddayBg: d ? '#E9F7EC' : (p.soon ? '#FD6B22' : '#F4F4F4'), ddayFg: d ? '#2E8A45' : (p.soon ? '#fff' : '#76777A'),
+        cardBg: p.soon && !d ? '#FFF7F2' : '#F7F7F8',
+        icon: iconBg(p.ic, '#3E8CFF', '#fff'),
+        done: () => this.setState({ done: { ...this.state.done, [p.key]: true } })
+      };
+    });
+    const a = this.state.add;
+    return {
+      items, addOpen: a, addClosed: !a, toggleAdd: () => this.setState({ add: !a }),
+      cycles: ['매달', '3개월마다', '6개월마다', '매년', '한 번만'].map((label) => ({ label, ...chip(this.state.cycle === label), pick: () => this.setState({ cycle: label }) })),
+      remind: ['당일', '하루 전', '3일 전'].map((label) => ({ label, ...seg(this.state.remind === label), pick: () => this.setState({ remind: label }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

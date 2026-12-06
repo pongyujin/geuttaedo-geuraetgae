@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>디자인 시스템</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.cap{font-size:10px;letter-spacing:3px;color:#76777A;text-transform:uppercase;font-weight:500}
+</style>
+</helmet>
+<div style="width: 1270px; height: 1540px; box-sizing: border-box; background: #EDEDED; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; padding: 30px; display: grid; grid-template-columns: 600px 1fr; gap: 30px; align-items: start">
+
+  <!-- 왼쪽: 색 + 컴포넌트 -->
+  <div style="display: flex; flex-direction: column; gap: 24px">
+    <section style="background: #fff; border-radius: 28px; padding: 18px">
+      <div style="height: 130px; border-radius: 24px; background: linear-gradient(120deg, #3A3836, #121212); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 30px; font-weight: 700">색상 가이드</div>
+
+      <div style="margin-top: 18px; border: 1px solid #F1F1F2; border-radius: 22px; padding: 20px 22px">
+        <div class="cap">UI 색</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px">
+          <sc-for list="{{ui}}" as="c" hint-placeholder-count="3">
+            <div style="border-radius: 16px; overflow: hidden">
+              <div style="height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: {{c.hex}}; color: {{c.fg}}">
+                <span style="font-size: 15px; font-weight: 700">{{c.name}}</span><span style="font-size: 10px; opacity: 0.85">{{c.hex}}</span>
+              </div>
+              <div style="display: flex; height: 30px">
+                <sc-for list="{{c.tints}}" as="t" hint-placeholder-count="5"><span style="flex: 1; background: {{t}}"></span></sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; color: #76777A; margin-top: 12px">주황 = 주요 버튼 · 선택 · 강조 / 어두운색 = 상단 · 하단바 / 회색 = 비활성 · 칸 배경</div>
+      </div>
+
+      <div style="margin-top: 14px; border: 1px solid #F1F1F2; border-radius: 22px; padding: 20px 22px">
+        <div class="cap">기록 종류 색</div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 14px">
+          <sc-for list="{{kinds}}" as="k" hint-placeholder-count="5">
+            <div style="border-radius: 14px; padding: 12px 6px; text-align: center; background: {{k.pale}}">
+              <span style="display: block; width: 26px; height: 26px; border-radius: 50%; margin: 0 auto 8px; background: {{k.hex}}"></span>
+              <span style="display: block; font-size: 13px; font-weight: 700">{{k.name}}</span>
+              <span style="display: block; font-size: 10px; color: #76777A">{{k.hex}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; border: 1px solid #F1F1F2; border-radius: 22px; padding: 20px 22px">
+        <div class="cap">알림 · 상태 색</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px">
+          <span style="height: 50px; border-radius: 16px; background: #4EBF67; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">성공 · 저장됨</span>
+          <span style="height: 50px; border-radius: 16px; background: #FF3D00; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">실패 · 삭제</span>
+          <span style="height: 50px; border-radius: 16px; background: #FF6629; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">주의</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #fff; border-radius: 28px; padding: 18px">
+      <div style="height: 90px; border-radius: 24px; background: linear-gradient(120deg, #3A3836, #121212); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; font-weight: 700">컴포넌트</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px">
+
+        <div style="border: 1px solid #F1F1F2; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <div class="cap">버튼</div>
+          <span style="height: 50px; border-radius: 14px; background: #FD6B22; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">저장하기</span>
+          <span style="height: 50px; border-radius: 14px; background: #D9D9D9; color: #1B1D21; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500">비활성</span>
+          <span style="height: 50px; border-radius: 14px; border: 1px solid #E8E8E9; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500">기록 목록으로 →</span>
+        </div>
+
+        <div style="border: 1px solid #F1F1F2; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <div class="cap">칩 · 상태</div>
+          <div style="display: flex; gap: 8px">
+            <span style="height: 36px; padding: 0 14px; border-radius: 10px; background: #FFF1E9; color: #E0571A; border: 1px solid #FEC4A7; box-sizing: border-box; display: flex; align-items: center; font-size: 13px; font-weight: 700">30일</span>
+            <span style="height: 36px; padding: 0 14px; border-radius: 10px; background: #F4F4F4; display: flex; align-items: center; font-size: 13px">90일</span>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <span style="height: 32px; padding: 0 14px; border-radius: 99px; background: #4EBF67; color: #fff; display: flex; align-items: center; font-size: 13px; font-weight: 700">회복</span>
+            <span style="height: 32px; padding: 0 14px; border-radius: 99px; background: #1B1D21; color: #fff; display: flex; align-items: center; font-size: 13px; font-weight: 700">완료</span>
+            <span style="height: 32px; padding: 0 14px; border-radius: 99px; background: #FD6B22; color: #fff; display: flex; align-items: center; font-size: 13px; font-weight: 700">재검</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #F4F4F4; border-radius: 14px; padding: 4px">
+            <span style="height: 38px; border-radius: 11px; background: #fff; border: 1px solid #FEC4A7; color: #FD6B22; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">여아</span>
+            <span style="height: 38px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500">남아</span>
+          </div>
+        </div>
+
+        <div style="border: 1px solid #F1F1F2; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div class="cap">입력칸</div>
+          <div>
+            <span style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; color: #76777A; line-height: 20px">병원 이름</span>
+            <span style="display: flex; align-items: center; height: 50px; border-radius: 12px; border: 1px solid #E8E8E9; padding: 0 14px; font-size: 14px">OO동물병원</span>
+          </div>
+          <div>
+            <span style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; color: #FD6B22; line-height: 20px">입력 중</span>
+            <span style="display: flex; align-items: center; height: 50px; border-radius: 12px; border: 1px solid #FD6B22; padding: 0 14px; font-size: 14px; color: #FD6B22">사료 B</span>
+          </div>
+          <div>
+            <span style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; color: #4EBF67; line-height: 20px">서버 주소</span>
+            <span style="display: flex; align-items: center; justify-content: space-between; height: 50px; border-radius: 12px; border: 1px solid #4EBF67; padding: 0 14px; font-size: 14px; color: #4EBF67">연결됨 <b>✓</b></span>
+          </div>
+        </div>
+
+        <div style="border: 1px solid #F1F1F2; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <div class="cap">하단바</div>
+          <div style="font-size: 13px; line-height: 1.6; color: #3A3D42">어두운 바 위로 지금 탭만 흰 원으로 솟아요. 원 안 아이콘은 주황. 이름은 모든 칸에 늘 보여요. 가운데 주황 + 는 어느 탭에서든 같은 자리.</div>
+          <div style="position: relative; height: 112px; border-radius: 16px; overflow: hidden; background: #fff">
+            <svg aria-hidden="true" width="230" height="112" viewBox="0 0 230 112" style="position: absolute; left: 0; top: 0"><path d="M0 112 L0 34 L6 34 C30 34 24 0 46 0 C68 0 62 34 86 34 L208 34 Q230 34 230 56 L230 112 Z" fill="#1B1D21"></path></svg>
+            <span style="position: absolute; left: 17px; top: 6px; width: 58px; height: 58px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; color: #FD6B22; font-size: 22px">●</span>
+            <span style="position: absolute; left: 34px; top: 70px; color: #fff; font-size: 12px">홈</span>
+            <span style="position: absolute; left: 138px; top: 40px; width: 44px; height: 32px; border-radius: 12px; background: #FD6B22; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px">+</span>
+            <span style="position: absolute; left: 149px; top: 74px; color: rgba(255,255,255,0.72); font-size: 12px; line-height: 16px">추가</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 오른쪽: 글자 -->
+  <section style="background: #fff; border-radius: 28px; padding: 18px">
+    <div style="height: 130px; border-radius: 24px; background: linear-gradient(120deg, #3A3836, #121212); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 30px; font-weight: 700">글자 크기</div>
+    <div style="font-size: 12px; color: #76777A; margin: 14px 4px 0">영문 · 숫자 DM Sans, 한글 Noto Sans KR</div>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+      <sc-for list="{{type}}" as="t" hint-placeholder-count="9">
+        <div style="border: 1px solid #F1F1F2; border-radius: 20px; padding: 14px 20px 18px">
+          <div style="display: flex; justify-content: space-between"><span class="cap">{{t.name}}</span><span style="font-size: 10px; color: #76777A">{{t.spec}}</span></div>
+          <div style="text-align: center; margin-top: 6px; font-size: {{t.size}}; line-height: {{t.lh}}; font-weight: {{t.w}}">{{t.sample}}</div>
+          <div style="text-align: center; font-size: 11px; color: #76777A; margin-top: 2px">{{t.use}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1270,"height":1540}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ui = [
+      { name: '주요', hex: '#FD6B22', fg: '#fff', tints: ['#FD894E', '#FEA67A', '#FEC4A7', '#FFE1D3', '#FFF1E9'] },
+      { name: '어두운색', hex: '#1B1D21', fg: '#fff', tints: ['#494A4D', '#76777A', '#A4A5A6', '#D1D2D3', '#E8E8E9'] },
+      { name: '회색', hex: '#D9D9D9', fg: '#1B1D21', tints: ['#E4E4E4', '#EDEDED', '#F4F4F4', '#F7F7F8', '#FAFAFA'] }
+    ];
+    const kinds = [
+      { name: '건강 이상', hex: '#FF4D4D', pale: '#FFEDED' },
+      { name: '병원 · 약', hex: '#3E8CFF', pale: '#EAF2FF' },
+      { name: '먹는 것', hex: '#BA58FE', pale: '#F6EAFF' },
+      { name: '일상', hex: '#4EBF67', pale: '#E9F7EC' },
+      { name: '메모', hex: '#9A9DA3', pale: '#F4F4F4' }
+    ];
+    const T = (name, px, lh, w, sample, use) => ({ name, size: px + 'px', lh: lh + 'px', w, spec: px + 'px · 줄 ' + lh + 'px · ' + (w === '700' ? 'Bold' : 'Regular'), sample, use });
+    const type = [
+      T('제목 1', 32, 42, '700', '그때도 그랬개', '로그인 제목 · 큰 숫자'),
+      T('제목 2', 26, 34, '700', '11월 11일, 공복 구토', '상세 화면 제목'),
+      T('제목 3', 22, 30, '700', '관찰된 특징', '화면 안 큰 묶음'),
+      T('제목 4', 18, 26, '700', '최근 기록', '상단바 제목 · 섹션 제목'),
+      T('제목 5', 16, 24, '700', '심장사상충 약', '카드 제목 · 버튼'),
+      T('제목 6', 14, 22, '700', '병원 방문 2회', '작은 강조'),
+      T('본문 1', 18, 28, '400', '오늘은 어떤 하루였나요?', '큰 본문'),
+      T('본문 2', 15, 24, '400', '아침 먹기 전 한 번. 이후 물은 잘 마심.', '메모 · 설명'),
+      T('본문 3', 13, 20, '400', '11월 14일 · 매달', '보조 정보 · 날짜')
+    ];
+    return { ui, kinds, type };
+  }
+}
+</script>
+</body>
+</html>

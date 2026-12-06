@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>찾기 · 채팅 도우미</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input:focus,textarea:focus{outline:none;border-color:#FD6B22 !important}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; padding: 30px 10px 20px; color: #fff">
+    <span></span>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">기록 찾기 도우미</div>
+    <span style="justify-self: end"><a href="Records.dc.html" aria-label="달력으로 보기" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></a></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 26px 20px 16px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="display: flex; gap: 10px; align-items: flex-start">
+      <span style="width: 34px; height: 34px; border-radius: 50%; background: #FFF1E9; color: #FD6B22; display: flex; align-items: center; justify-content: center; flex: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7" cy="9" rx="2" ry="2.6"></ellipse><ellipse cx="12" cy="6.5" rx="2" ry="2.6"></ellipse><ellipse cx="17" cy="9" rx="2" ry="2.6"></ellipse><path d="M12 11.5c-3 0-5.5 3.2-5.5 5.5 0 1.6 1.3 2.5 2.8 2.5 1.2 0 1.7-.6 2.7-.6s1.5.6 2.7.6c1.5 0 2.8-.9 2.8-2.5 0-2.3-2.5-5.5-5.5-5.5z"></path></svg>
+      </span>
+      <div style="background: #fff; border: 1px solid #E8E8E9; border-radius: 4px 16px 16px 16px; padding: 12px 14px; font-size: 15px; line-height: 1.6">
+        토리 기록에서 찾아드릴게요.<br>궁금한 걸 편하게 물어보세요.
+      </div>
+    </div>
+
+    <sc-if value="{{notAsked}}" hint-placeholder-val="{{true}}">
+    <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 44px">
+      <sc-for list="{{suggestions}}" as="s" hint-placeholder-count="3">
+        <button onClick="{{s.ask}}" style="text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 14px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{s.bg}}; color: {{s.fg}}; border: {{s.border}}; font-weight: {{s.weight}}">{{s.q}}</button>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{asked}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="align-self: flex-end; max-width: 80%; background: #FD6B22; color: #fff; border-radius: 16px 4px 16px 16px; padding: 10px 14px; font-size: 15px; line-height: 1.5">{{a.q}}</div>
+
+        <div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; font-size: 12px; color: #3E8CFF; background: #EAF2FF; border-radius: 999px; padding: 4px 10px">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+              찾은 조건 · {{a.filter}}
+            </div>
+            <div style="background: #fff; border: 1px solid #E8E8E9; border-radius: 4px 16px 16px 16px; padding: 12px 14px; font-size: 15px; line-height: 1.6; white-space: pre-line">{{a.text}}</div>
+            <sc-if value="{{a.note}}" hint-placeholder-val="{{false}}">
+              <div style="font-size: 12px; line-height: 18px; color: #76777A">{{a.note}}</div>
+            </sc-if>
+            <sc-for list="{{a.cards}}" as="c" hint-placeholder-count="2">
+              <a href="Detail.dc.html" style="display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #E8E8E9; border-radius: 14px; padding: 10px 12px; color: #1B1D21">
+                <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; flex: none; background: {{c.icon}}"></span>
+                <span style="flex: 1; min-width: 0">
+                  <span style="display: block; font-size: 14px; font-weight: 700">{{c.title}}</span>
+                  <span style="display: block; font-size: 12px; color: #76777A">{{c.sub}}</span>
+                </span>
+                <span style="font-size: 13px; font-weight: 700; color: #FD6B22">열기 ›</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #76777A">저장된 기록에서 찾은 것만 보여줘요. 건강 판단은 병원에 물어보세요.</p>
+        <button onClick="{{toggleMore}}" aria-expanded="{{moreOpen}}" style="align-self: flex-start; min-height: 44px; padding: 0; border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 700; color: #FD6B22; cursor: pointer">{{moreLabel}}</button>
+        <sc-if value="{{more}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{suggestions}}" as="s" hint-placeholder-count="3">
+            <button onClick="{{s.ask}}" style="text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 14px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{s.bg}}; color: {{s.fg}}; border: {{s.border}}; font-weight: {{s.weight}}">{{s.q}}</button>
+          </sc-for>
+        </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="padding: 10px 16px 18px; background: #fff">
+    <div style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E8E8E9; border-radius: 16px; padding: 4px 4px 4px 14px">
+      <label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden">질문 입력</label>
+      <input id="ask" placeholder="예: 사료 바꾼 게 언제였지?" style="flex: 1; min-width: 0; height: 44px; border: none; outline: none; font-size: 15px; background: transparent; color: #1B1D21">
+      <button aria-label="보내기" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #FD6B22; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav aria-label="하단 메뉴" style="position: relative; z-index: 2; flex: none; height: 112px; box-sizing: border-box; display: flex; align-items: flex-start; padding: 40px 6px 0; background: #fff">
+    <svg aria-hidden="true" width="390" height="112" viewBox="0 0 390 112" style="position: absolute; left: 0; top: 0"><path d="M0 112 L0 56 Q0 34 22 34 L206.60000000000002 34 C232.60000000000002 34 226.60000000000002 0 270.6 0 C314.6 0 308.6 34 334.6 34 L368 34 Q390 34 390 56 L390 112 Z" fill="#1B1D21"></path></svg>
+    <a href="Main.dc.html" aria-label="홈" style="position: relative; flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; padding-top: 6px; box-sizing: border-box; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: #fff"><path d="M3.4 10.6l8-6.5a1 1 0 0 1 1.2 0l8 6.5c.25.2.4.5.4.8V19a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2v-7.6c0-.3.15-.6.4-.8z" fill="currentColor"></path></svg><span style="margin-top: 4px; line-height: 16px">홈</span></a>
+    <a href="Records.dc.html" aria-label="기록" style="position: relative; flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; padding-top: 6px; box-sizing: border-box; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: #fff"><path d="M7 2.5h7.2L19.5 8v11.5A2.5 2.5 0 0 1 17 22H7a2.5 2.5 0 0 1-2.5-2.5v-14A2.5 2.5 0 0 1 7 2.5z" fill="currentColor"></path><path d="M8.5 12.5h7M8.5 16.5h5" stroke="#1B1D21" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="margin-top: 4px; line-height: 16px">기록</span></a>
+    <a href="Add.dc.html" aria-label="기록하기" style="position: relative; flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 500">
+      <span style="width: 44px; height: 32px; border-radius: 12px; background: #FD6B22; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+      <span style="margin-top: 2px; line-height: 16px">추가</span>
+    </a>
+    <a href="Search.dc.html" aria-current="page" style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; color: #fff; font-size: 12px; font-weight: 500">
+      <span style="margin-top: -28px; width: 58px; height: 58px; border-radius: 50%; background: #fff; color: #FD6B22; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2 2 0 0 1 21 6.5v9a2 2 0 0 1-2 2h-7.6L7 21v-3.5H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="currentColor"></path><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path></svg></span>
+      <span style="margin-top: 4px; line-height: 16px">찾기</span>
+    </a>
+    <a href="Profile.dc.html" aria-label="토리" style="position: relative; flex: 1; min-width: 0; height: 52px; display: flex; flex-direction: column; align-items: center; padding-top: 6px; box-sizing: border-box; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: #fff"><g fill="currentColor"><ellipse cx="7" cy="9" rx="2" ry="2.6"></ellipse><ellipse cx="12" cy="6.5" rx="2" ry="2.6"></ellipse><ellipse cx="17" cy="9" rx="2" ry="2.6"></ellipse><path d="M12 11.5c-3 0-5.5 3.2-5.5 5.5 0 1.6 1.3 2.5 2.8 2.5 1.2 0 1.7-.6 2.7-.6s1.5.6 2.7.6c1.5 0 2.8-.9 2.8-2.5 0-2.3-2.5-5.5-5.5-5.5z"></path></g></svg><span style="margin-top: 4px; line-height: 16px">토리</span></a>
+    <span aria-hidden="true" style="position: absolute; bottom: 8px; left: 50%; width: 120px; height: 4px; margin-left: -60px; border-radius: 99px; background: #4A4D54"></span>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: 3, more: false }; // 홈에서 '지난번 노란색 구토는 언제였지?'를 누르고 들어온 모습
+  }
+  renderVals() {
+    const H = '#FF4D4D', B = '#3E8CFF', D = '#4EBF67';
+    const answers = [
+      {
+        q: '저번에 토해서 병원 간 거 언제야?',
+        filter: '구토 → 3일 안 병원 방문',
+        text: '10월 2일에 공복 구토, 10월 3일에 OO동물병원 기록이 있어요.',
+        cards: [
+          { title: '10월 3일 · OO동물병원', sub: '위장약 3일 · 38,000원', color: B, ic: 'hospital' },
+          { title: '10월 2일 · 공복 구토', sub: '노란색 · 거품 있음', color: H, ic: 'pulse' }
+        ]
+      },
+      {
+        q: '컨디션 안 좋았던 날 언제였지?',
+        filter: '오늘 컨디션 · 별로 · 최근 30일',
+        text: "최근 30일 중 '별로'로 남긴 날은 2번이에요.",
+        cards: [
+          { title: '11월 9일 · 컨디션 별로', sub: '밥을 반만 먹음', color: D, ic: 'bad' },
+          { title: '10월 24일 · 컨디션 별로', sub: '산책 가기 싫어함', color: D, ic: 'bad' }
+        ]
+      },
+      {
+        q: '피검사 마지막으로 한 게 언제야?',
+        filter: '병원 · 피검사 · 가장 최근',
+        text: '11월 8일 OO동물병원에서 피검사를 했어요. 결과지 사진이 1장 있어요.',
+        cards: [
+          { title: '11월 8일 · OO동물병원', sub: '피검사 · 45,000원', color: B, ic: 'hospital' }
+        ]
+      },
+      {
+        q: '지난번 노란색 구토는 언제였지?',
+        filter: '구토 · 노란색',
+        note: '색상 미확인 기록은 제외했어요',
+        text: '노란색으로 확인된 구토 기록은 2건이에요.\n10월 2일과 11월 11일에 있었어요.',
+        cards: [
+          { title: '11월 11일 · 공복 구토', sub: '노란색 · 거품 있음', color: H, ic: 'pulse' },
+          { title: '10월 2일 · 공복 구토', sub: '노란색 · 거품 있음', color: H, ic: 'pulse' }
+        ]
+      }
+    ];
+    const ICON_BODY = {
+      pulse: "<path d='M3 12h4l2-5 4 10 2-5h6'/>",
+      hospital: "<rect x='3.5' y='3.5' width='17' height='17' rx='5'/><path d='M12 8v8M8 12h8'/>",
+      food: "<path d='M4 11h16a8 8 0 0 1-16 0z'/><path d='M9 7c0-1.5 1-2 1-3M14 7c0-1.5 1-2 1-3'/>",
+      walk: "<circle cx='13' cy='4.5' r='1.8'/><path d='M9 21l2.5-6 2.5 2.5V21M8 12l3-4.5 3.5 2L17 13M11.5 7.5L9.5 13'/>",
+      good: "<circle cx='12' cy='12' r='9'/><path d='M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5h.01M15 9.5h.01'/>",
+      bad: "<circle cx='12' cy='12' r='9'/><path d='M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2M9 9.5h.01M15 9.5h.01'/>",
+      weight: "<rect x='3.5' y='4' width='17' height='16' rx='4'/><path d='M8.5 10a3.5 3.5 0 0 1 7 0M12 10l1.6-1.6'/>",
+      groom: "<circle cx='6' cy='7' r='2.5'/><circle cx='6' cy='17' r='2.5'/><path d='M8 8.5L20 18M8 15.5L20 6'/>",
+      memo: "<path d='M5 5h14v10l-4 4H5z'/><path d='M9 10h6M9 13h4'/>"
+    };
+    const iconBg = (name, color, pale) => 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + color + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" + ICON_BODY[name] + "</svg>") + '") center / 22px 22px no-repeat, ' + pale;
+    const PALE = { '#FF4D4D': '#FFEDED', '#3E8CFF': '#EAF2FF', '#4EBF67': '#E9F7EC' };
+    answers.forEach((a) => a.cards.forEach((c) => { c.icon = iconBg(c.ic, c.color, PALE[c.color]); }));
+    const cur = this.state.q;
+    const suggestions = answers.slice(0, 3).map((a, i) => ({
+      q: a.q,
+      ask: () => this.setState({ q: i, more: false }),
+      bg: cur === i ? '#FFF1E9' : '#fff',
+      fg: cur === i ? '#FD6B22' : '#1B1D21',
+      border: cur === i ? '1.5px solid #FD6B22' : '1px solid #E8E8E9',
+      weight: cur === i ? '700' : '400'
+    }));
+    return { suggestions, asked: cur !== null, notAsked: cur === null, more: this.state.more, moreOpen: this.state.more ? 'true' : 'false',
+      moreLabel: this.state.more ? '추천 질문 접기' : '추천 질문 보기', toggleMore: () => this.setState({ more: !this.state.more }), a: answers[cur ?? 0] };
+  }
+}
+</script>
+</body>
+</html>

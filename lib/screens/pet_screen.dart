@@ -1,280 +1,305 @@
 import 'package:flutter/material.dart';
+import '../components/screen_parts.dart';
 import '../models/health_record.dart';
+import '../services/ui_error.dart';
 import '../state/demo_store.dart';
 import '../theme/app_theme.dart';
-import '../components/screen_parts.dart';
+import 'profile_screen.dart';
 
-/// 07_PET. 반려견 선택·등록·프로필 수정도 메모리 안에서만 시연합니다.
-class PetScreen extends StatelessWidget {
+/// 12 반려견 관리 (design/prototype/Pets.dc.html)
+/// 지금 보는 반려견 고르기 + 그 반려견의 프로필 수정. 오른쪽 위 "+ 추가"로 새로 등록.
+class PetScreen extends StatefulWidget {
   const PetScreen({super.key});
-  Future<void> editor(BuildContext context, {Pet? pet}) async {
-    final store = DemoScope.of(context);
-    final result = await showDialog<Pet>(
-      context: context,
-      builder: (_) => _PetEditor(pet: pet),
-    );
-    if (result != null) store.savePet(result);
-  }
-
   @override
-  Widget build(BuildContext context) {
-    final store = DemoScope.of(context);
-    final pet = store.pet;
-    return AppPage(
-      title: '반려견 관리',
-      trailing: TextButton(
-        onPressed: () => editor(context),
-        child: const Text('+ 추가'),
-      ),
-      children: [
-        if (store.pets.length > 1) ...[
-          DropdownButtonFormField<String>(
-            initialValue: pet.id,
-            key: ValueKey(pet.id),
-            decoration: const InputDecoration(labelText: '반려견 선택'),
-            items: store.pets
-                .map((p) => DropdownMenuItem(value: p.id, child: Text(p.name)))
-                .toList(),
-            onChanged: (id) {
-              if (id != null) store.selectPet(id);
-            },
-          ),
-          gap(16),
-        ],
-        SurfaceCard(
-          color: AppColors.sage,
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  CircleAvatar(
-                    radius: 42,
-                    backgroundColor: AppColors.cream,
-                    child: Image.asset(
-                      'assets/images/dog.png',
-                      width: 38,
-                      height: 38,
-                      semanticLabel: '반려견 프로필',
-                    ),
-                  ),
-                  const SizedBox(width: 20),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          pet.name,
-                          style: AppTheme.text(
-                            24,
-                            weight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                        gap(8),
-                        Text(
-                          '${pet.breed} · ${pet.sex.split(' · ').first}',
-                          style: AppTheme.text(12, color: Colors.white),
-                        ),
-                        gap(8),
-                        Text(
-                          '${pet.birthday} 출생',
-                          style: AppTheme.text(11, color: Colors.white),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              gap(16),
-              Wrap(
-                spacing: 16,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (store.defaultPetId == pet.id)
-                    pill('대표 반려견', color: AppColors.cream),
-                  TextButton(
-                    onPressed: () => editor(context, pet: pet),
-                    style: TextButton.styleFrom(foregroundColor: Colors.white),
-                    child: const Text('프로필 수정 ›'),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        gap(32),
-        sectionLabel('기본 정보'),
-        SurfaceCard(
-          child: Column(
-            children: [
-              _row('이름', pet.name),
-              const Divider(height: 26),
-              _row('품종', pet.breed),
-              const Divider(height: 26),
-              _row('성별', pet.sex),
-              const Divider(height: 26),
-              _row('체중', pet.weight),
-              const Divider(height: 26),
-              _row('특이사항', pet.notes),
-            ],
-          ),
-        ),
-        gap(30),
-        sectionLabel('기록 설정'),
-        SurfaceCard(
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '기본 기록 반려견',
-                      style: AppTheme.text(12, weight: FontWeight.w500),
-                    ),
-                    gap(6),
-                    hint('기록할 때 ${pet.name}를 자동 선택해요.'),
-                  ],
-                ),
-              ),
-              Switch(
-                value: store.defaultPetId == pet.id,
-                onChanged: store.setDefault,
-              ),
-            ],
-          ),
-        ),
-        gap(20),
-        SurfaceCard(
-          onTap: () => editor(context),
-          child: Row(
-            children: [
-              const CircleAvatar(
-                radius: 16,
-                backgroundColor: AppColors.pink,
-                child: Icon(Icons.add, size: 18, color: AppColors.sage),
-              ),
-              const SizedBox(width: 16),
-              Expanded(child: Text('새 반려견 등록하기', style: AppTheme.text(13))),
-              const Icon(Icons.chevron_right, size: 20),
-            ],
-          ),
-        ),
-        gap(26),
-        Center(child: hint('반려견별 건강 기록은 서로 구분되어 저장됩니다.')),
-      ],
-    );
-  }
-
-  Widget _row(String label, String value) => Row(
-    children: [
-      Text(label, style: AppTheme.text(11, color: AppColors.muted)),
-      const SizedBox(width: 16),
-      Expanded(
-        child: Text(
-          value,
-          textAlign: TextAlign.right,
-          style: AppTheme.text(12),
-        ),
-      ),
-    ],
-  );
+  State<PetScreen> createState() => _PetScreenState();
 }
 
-/// 다이얼로그가 닫힐 때 컨트롤러도 해제합니다. 취소하면 원본은 유지됩니다.
-class _PetEditor extends StatefulWidget {
-  const _PetEditor({this.pet});
-  final Pet? pet;
-  @override
-  State<_PetEditor> createState() => _PetEditorState();
-}
+class _PetScreenState extends State<PetScreen> {
+  static const sexes = ['여아', '남아'];
+  static const neuters = ['했어요', '안 했어요', '모름'];
 
-class _PetEditorState extends State<_PetEditor> {
   final form = GlobalKey<FormState>();
-  late final draft =
-      widget.pet?.copy() ??
-      Pet(
-        id: 'pet-${DateTime.now().microsecondsSinceEpoch}',
-        name: '',
-        breed: '',
-        sex: '',
-        birthday: '',
-        weight: '',
-        notes: '',
-      );
-  late final fields = [
-    draft.name,
-    draft.breed,
-    draft.sex,
-    draft.birthday,
-    draft.weight,
-    draft.notes,
-  ].map((s) => TextEditingController(text: s)).toList();
+  final name = TextEditingController();
+  final breed = TextEditingController();
+  final birthday = TextEditingController();
+  final weight = TextEditingController();
+  final notes = TextEditingController();
+  String? editingId; // 지금 폼에 올라와 있는 반려견
+  bool adding = false, busy = false;
+  int sex = 0, neuter = 2;
+  String? error;
+
   @override
   void dispose() {
-    for (final c in fields) {
+    for (final c in [name, breed, birthday, weight, notes]) {
       c.dispose();
     }
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text(widget.pet == null ? '새 반려견 등록' : '프로필 수정'),
-    content: SizedBox(
-      width: 320,
-      child: SingleChildScrollView(
-        child: Form(
-          key: form,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (var i = 0; i < fields.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: TextFormField(
-                    controller: fields[i],
-                    decoration: InputDecoration(
-                      labelText: [
-                        '이름',
-                        '품종',
-                        '성별 / 중성화',
-                        '생일 (YYYY. MM. DD)',
-                        '체중',
-                        '특이사항',
-                      ][i],
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final store = DemoScope.of(context);
+    if (!adding && editingId != store.selectedPetId) _fill(store.pet);
+  }
+
+  void _fill(Pet? pet) {
+    editingId = pet?.id;
+    name.text = pet?.name ?? '';
+    breed.text = pet?.breed ?? '';
+    birthday.text = pet?.birthday ?? '';
+    weight.text = pet?.weight ?? '';
+    notes.text = pet?.notes ?? '';
+    final s = pet?.sex ?? '';
+    sex = s.contains('남') ? 1 : 0;
+    neuter = s.contains('안') || s.contains('미완')
+        ? 1
+        : s.contains('중성화')
+        ? 0
+        : 2;
+    error = null;
+  }
+
+  Future<void> _select(DemoStore store, Pet pet) async {
+    setState(() {
+      adding = false;
+      _fill(pet);
+    });
+    store.selectPet(pet.id);
+    // 다음에 앱을 열어도 이 반려견이 먼저 보이게 한다
+    try {
+      await store.setDefault(true);
+    } catch (e) {
+      if (mounted) showSaveError(context, e);
+    }
+  }
+
+  Future<void> _save(DemoStore store) async {
+    if (busy || !form.currentState!.validate()) return;
+    final base = adding ? null : store.pet;
+    final pet = Pet(
+      id: base?.id ?? store.newPetId(),
+      name: name.text.trim(),
+      breed: breed.text.trim(),
+      sex: [
+        sexes[sex],
+        if (neuter == 0) '중성화 완료',
+        if (neuter == 1) '중성화 안 함',
+      ].join(' · '),
+      birthday: birthday.text.trim(),
+      weight: weight.text.trim(),
+      notes: notes.text.trim(),
+    );
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      await store.savePet(pet);
+      if (!mounted) return;
+      setState(() {
+        adding = false;
+        editingId = pet.id;
+        busy = false;
+      });
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('${pet.name} 프로필을 저장했어요.')));
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          error = errorMessage(e);
+          busy = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final store = DemoScope.of(context);
+    return AppPage(
+      title: '반려견 관리',
+      trailing: headerAction(
+        '+ 추가',
+        () => setState(() {
+          adding = true;
+          _fill(null);
+        }),
+        color: AppColors.primary,
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+      gap: 18,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                '지금 보는 반려견',
+                style: AppType.h5.copyWith(fontSize: 17),
+              ),
+            ),
+            for (final p in store.pets) ...[
+              if (p != store.pets.first) const SizedBox(height: 8),
+              _petRow(store, p, !adding && p.id == store.selectedPetId),
+            ],
+          ],
+        ),
+        SurfaceCard(
+          child: Form(
+            key: form,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  adding ? '새 반려견 등록' : '${store.pet.name} 프로필',
+                  style: AppType.h5.copyWith(fontSize: 17),
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: name,
+                  enabled: !busy,
+                  decoration: const InputDecoration(labelText: '이름'),
+                  validator: (v) =>
+                      v == null || v.trim().isEmpty ? '이름을 입력해 주세요.' : null,
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: breed,
+                  enabled: !busy,
+                  decoration: const InputDecoration(labelText: '견종'),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        controller: birthday,
+                        enabled: !busy,
+                        keyboardType: TextInputType.datetime,
+                        decoration: const InputDecoration(
+                          labelText: '생일',
+                          hintText: '2025. 04. 06',
+                        ),
+                      ),
                     ),
-                    validator: i == 0
-                        ? (text) => text == null || text.trim().isEmpty
-                              ? '이름을 입력해 주세요.'
-                              : null
-                        : null,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: TextFormField(
+                        controller: weight,
+                        enabled: !busy,
+                        decoration: const InputDecoration(
+                          labelText: '체중',
+                          hintText: '5.6kg',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                smallLabel('성별'),
+                SegmentedBar(
+                  label: '성별',
+                  options: sexes,
+                  selected: sex,
+                  onChanged: (i) => setState(() => sex = i),
+                ),
+                const SizedBox(height: 12),
+                smallLabel('중성화'),
+                SegmentedBar(
+                  label: '중성화',
+                  options: neuters,
+                  selected: neuter,
+                  onChanged: (i) => setState(() => neuter = i),
+                ),
+                const SizedBox(height: 18),
+                TextFormField(
+                  controller: notes,
+                  enabled: !busy,
+                  decoration: const InputDecoration(
+                    labelText: '특이사항',
+                    hintText: '예: 슬개골 1~2기',
                   ),
                 ),
-            ],
+                if (error != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    error!,
+                    style: AppType.body3.copyWith(color: AppColors.error),
+                  ),
+                ],
+                const SizedBox(height: 14),
+                ActionButton(
+                  busy ? '저장 중…' : '저장',
+                  height: 52,
+                  onPressed: busy ? null : () => _save(store),
+                ),
+              ],
+            ),
           ),
         ),
+        hint('반려견마다 기록이 따로 저장돼요', align: TextAlign.center),
+      ],
+    );
+  }
+
+  Widget _petRow(DemoStore store, Pet p, bool on) {
+    final count = store.records.where((r) => r.petId == p.id).length;
+    return Semantics(
+      button: true,
+      selected: on,
+      child: SurfaceCard(
+        radius: AppRadius.card,
+        borderColor: on ? AppColors.primary : AppColors.line,
+        borderWidth: on ? 1.5 : 1,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        onTap: () => _select(store, p),
+        child: Row(
+          children: [
+            PetAvatar(p.name),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(p.name, style: AppType.h5),
+                  hint(
+                    [
+                      p.breed,
+                      petAge(p.birthday),
+                      '기록 $count개',
+                    ].where((x) => x.trim().isNotEmpty).join(' · '),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: 22,
+              height: 22,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: on ? AppColors.primary : const Color(0xFFD1D2D3),
+                  width: 2,
+                ),
+              ),
+              child: Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: on ? AppColors.primary : Colors.transparent,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('취소'),
-      ),
-      TextButton(
-        onPressed: () {
-          if (!form.currentState!.validate()) return;
-          draft.name = fields[0].text.trim();
-          draft.breed = fields[1].text.trim();
-          draft.sex = fields[2].text.trim();
-          draft.birthday = fields[3].text.trim();
-          draft.weight = fields[4].text.trim();
-          draft.notes = fields[5].text.trim();
-          Navigator.pop(context, draft);
-        },
-        child: const Text('저장'),
-      ),
-    ],
-  );
+    );
+  }
 }

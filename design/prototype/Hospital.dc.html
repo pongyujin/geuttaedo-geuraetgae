@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>병원 기록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input:focus,textarea:focus{outline:none;border-color:#FD6B22 !important}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Add.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">병원 · 약 기록</div>
+    <span style="justify-self: end; display: flex"><span aria-hidden="true" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z"></path></svg><span style="position: absolute; top: 10px; right: 11px; width: 7px; height: 7px; border-radius: 50%; background: #FD6B22; border: 1.5px solid #1B1D21"></span></span></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 26px 20px 20px; display: flex; flex-direction: column; gap: 26px">
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px">
+      <div>
+        <div style="font-size: 12px; font-weight: 500; color: #76777A; margin: 0 0 6px 4px">방문 날짜</div>
+        <div style="height: 48px; border-radius: 12px; background: #F4F4F4; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; font-size: 15px; font-weight: 500">11월 11일 (수)
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#76777A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 12px; font-weight: 500; color: #76777A; margin: 0 0 6px 4px">시간</div>
+        <div style="height: 48px; border-radius: 12px; background: #F4F4F4; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; font-size: 15px; font-weight: 500">오후 3:00
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#76777A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label for="clinic" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">병원 이름</label>
+      <input id="clinic" value="OO동물병원" style="width: 100%; box-sizing: border-box; height: 52px; border-radius: 12px; border: 1px solid #E8E8E9; background: #fff; padding: 0 14px; font-size: 15px; color: #1B1D21">
+    </div>
+
+    <section>
+      <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">왜 갔나요?</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{reasons}}" as="r" hint-placeholder-count="4">
+          <button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="height: 40px; padding: 0 16px; border-radius: 10px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{r.bg}}; color: {{r.fg}}; border: {{r.border}}; font-weight: {{r.weight}}">{{r.label}}</button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">받은 검사 <span style="font-size: 13px; font-weight: 400; color: #76777A">· 여러 개 가능</span></h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{tests}}" as="t" hint-placeholder-count="5">
+          <button onClick="{{t.toggle}}" aria-pressed="{{t.on}}" style="height: 40px; padding: 0 14px; border-radius: 10px; font-family: inherit; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; background: {{t.bg}}; color: {{t.fg}}; border: {{t.border}}; font-weight: {{t.weight}}">
+            <sc-if value="{{t.checked}}" hint-placeholder-val="{{false}}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </sc-if>
+            {{t.label}}
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <div>
+        <label for="memo" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">진단 · 처방 메모</label>
+        <textarea id="memo" rows="2" style="width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid #E8E8E9; background: #fff; padding: 14px; font-size: 15px; line-height: 1.6; color: #1B1D21; resize: none">간 수치 조금 높음. 2주 뒤 재검. 위장약 5일.</textarea>
+      </div>
+      <div>
+        <label for="cost" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">금액 · 지출에 자동 합산</label>
+        <div style="display: flex; align-items: center; height: 52px; border-radius: 12px; border: 1px solid #E8E8E9; padding: 0 14px">
+          <input id="cost" value="45,000" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; font-weight: 700; color: #1B1D21; background: transparent">
+          <span style="font-size: 15px; color: #76777A">원</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <sc-if value="{{moreClosed}}" hint-placeholder-val="{{true}}">
+        <button onClick="{{toggleMore}}" aria-expanded="false" style="height: 40px; padding: 0 14px; border-radius: 99px; border: none; background: #FFF1E9; color: #FD6B22; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>결과지 · 다음 방문일 · 약
+        </button>
+      </sc-if>
+      <sc-if value="{{more}}" hint-placeholder-val="{{false}}">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 700">더 남기기</h2>
+            <button onClick="{{toggleMore}}" aria-expanded="true" style="min-height: 40px; border: none; background: transparent; font-family: inherit; font-size: 14px; color: #76777A; cursor: pointer">접기</button>
+          </div>
+          <sc-for list="{{extras}}" as="e" hint-placeholder-count="3">
+            <a href="{{e.href}}" style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #F1F1F2; color: #1B1D21">
+              <span style="flex: 1; font-size: 15px">{{e.label}}</span>
+              <span style="font-size: 14px; color: {{e.color}}; font-weight: {{e.weight}}">{{e.value}}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A4A5A6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+    </section>
+  </div>
+
+  <div style="padding: 12px 20px 26px; background: #fff">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 14px; background: #FD6B22; color: #fff; font-size: 16px; font-weight: 700">저장하기</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { reason: '재진', tests: { '피검사': true }, more: false };
+  }
+  chip(on) {
+    return on
+      ? { bg: '#FFF1E9', fg: '#E0571A', border: '1px solid #FEC4A7', weight: '700', on: 'true' }
+      : { bg: '#F4F4F4', fg: '#3A3D42', border: '1px solid transparent', weight: '500', on: 'false' };
+  }
+  renderVals() {
+    const reasons = ['정기검진', '아파서', '접종 · 예방', '재진'].map((label) => ({
+      label, ...this.chip(this.state.reason === label),
+      pick: () => this.setState({ reason: label })
+    }));
+    const tests = ['피검사', '엑스레이', '초음파', '소변검사', '기타'].map((label) => {
+      const checked = !!this.state.tests[label];
+      return {
+        label, checked, ...this.chip(checked),
+        toggle: () => this.setState({ tests: { ...this.state.tests, [label]: !checked } })
+      };
+    });
+    const extras = [
+      { label: '결과지 · 영수증 사진', value: '+ 추가', color: '#FD6B22', weight: '700', href: 'Photos.dc.html' },
+      { label: '다음 방문일', value: '11월 25일', color: '#1B1D21', weight: '500', href: 'Prevention.dc.html' },
+      { label: '처방 약', value: '위장약 · 5일 · 하루 2번', color: '#1B1D21', weight: '500', href: 'Hospital.dc.html' }
+    ];
+    return {
+      reasons, tests, extras,
+      more: this.state.more, moreClosed: !this.state.more,
+      toggleMore: () => this.setState({ more: !this.state.more })
+    };
+  }
+}
+</script>
+</body>
+</html>

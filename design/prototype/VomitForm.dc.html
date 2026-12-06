@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>구토 기록 입력</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input:focus,textarea:focus{outline:none;border-color:#FD6B22 !important}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Add.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">구토 기록</div>
+    <span style="justify-self: end; display: flex"><sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B9BCC2; padding-right: 8px">1 / 2</span></sc-if></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <h1 style="margin: 0; font-size: 25px; font-weight: 700; letter-spacing: -0.5px">오늘은 어땠나요?</h1>
+      <p style="margin: 4px 0 0; font-size: 14px; color: #76777A">그때의 상황을 남겨요. 사진은 나중에 더해도 돼요</p>
+    </div>
+
+    <div>
+      <div style="font-size: 15px; font-weight: 700; margin-bottom: 8px">어떤 이상인가요?</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+        <span style="min-height: 46px; box-sizing: border-box; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; background: #FFF1E9; color: #E0571A; border: 1px solid #FEC4A7">구토</span>
+        <span style="min-height: 46px; box-sizing: border-box; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; background: #F4F4F4; border: 1px solid #F4F4F4">설사</span>
+      </div>
+    </div>
+
+    <div>
+      <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px">
+        <span style="font-size: 15px; font-weight: 700">사진</span><span style="font-size: 13px; color: #76777A">선택</span>
+      </div>
+      <sc-if value="{{noPhoto}}" hint-placeholder-val="{{true}}">
+        <button onClick="{{pickPhoto}}" style="width: 100%; height: 150px; border-radius: 16px; border: 1.5px dashed #D1D2D3; background: #fff; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #1B1D21">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#76777A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+          <span style="font-size: 15px; font-weight: 700">사진 추가</span>
+          <span style="font-size: 13px; color: #76777A">넣으면 AI가 특징을 정리해요</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}">
+        <div>
+          <div role="img" aria-label="고른 사진 (시안)" style="height: 180px; border-radius: 16px; background: #EFEFF1; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #76777A">고른 사진이 맞는지 확인해요</div>
+          <button onClick="{{pickPhoto}}" style="margin-top: 4px; min-height: 44px; border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 700; color: #FD6B22; cursor: pointer; padding: 0">다른 사진 고르기</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <div>
+      <div style="font-size: 15px; font-weight: 700; margin-bottom: 8px">발생 일시</div>
+      <div style="display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid #E8E8E9; border-radius: 14px; padding: 0 16px; height: 50px">
+        <span style="font-size: 15px">2026. 11. 11 · 오전 8:20</span>
+        <span style="font-size: 14px; font-weight: 500; color: #FD6B22">바꾸기</span>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size: 15px; font-weight: 700; margin-bottom: 8px">식사 상태</div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{meals}}" as="m" hint-placeholder-count="4">
+          <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{m.bg}}; color: {{m.fg}}; border: {{m.border}}; font-weight: {{m.weight}}">{{m.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <label for="food" style="position: relative; z-index: 1; display: block; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">최근 먹은 음식 또는 사료</label>
+      <input id="food" value="사료 B" style="width: 100%; box-sizing: border-box; height: 50px; border-radius: 14px; border: 1px solid #E8E8E9; background: #fff; padding: 0 14px; font-size: 15px; color: #1B1D21">
+    </div>
+
+    <div>
+      <label for="memo" style="position: relative; z-index: 1; display: flex; align-items: baseline; gap: 6px; width: fit-content; margin: 0 0 -10px 12px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 500; color: #76777A; line-height: 20px">메모 <span style="font-size: 13px; font-weight: 400; color: #76777A">선택</span></label>
+      <textarea id="memo" rows="3" placeholder="평소와 달랐던 점을 적어 주세요" style="width: 100%; box-sizing: border-box; border-radius: 14px; border: 1px solid #E8E8E9; background: #fff; padding: 12px 14px; font-size: 15px; line-height: 1.6; color: #1B1D21; resize: none">아침 먹기 전 한 번. 이후 물은 잘 마심.</textarea>
+    </div>
+  </div>
+
+  <div style="padding: 12px 20px 22px; background: #fff; display: flex; flex-direction: column; gap: 8px">
+    <sc-if value="{{noPhoto}}" hint-placeholder-val="{{true}}">
+      <a href="Detail.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 18px; background: #FD6B22; color: #fff; font-size: 16px; font-weight: 700">구토 기록 저장하기</a>
+    </sc-if>
+    <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+    <a href="LoadingAI.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border-radius: 18px; background: #FD6B22; color: #fff; font-size: 16px; font-weight: 700">AI로 사진 분석하기</a>
+    <a href="Detail.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 18px; background: #fff; border: 1px solid #E8E8E9; color: #1B1D21; font-size: 15px; font-weight: 500">분석 없이 기록만 저장하기</a>
+    </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { photo: false, meal: '공복' };
+  }
+  renderVals() {
+    const meals = ['공복', '식사 전', '식사 후', '모름'].map((label) => {
+      const on = this.state.meal === label;
+      return {
+        label, on: on ? 'true' : 'false',
+        pick: () => this.setState({ meal: label }),
+        bg: on ? '#FFF1E9' : '#F4F4F4', fg: on ? '#E0571A' : '#1B1D21',
+        border: on ? '1px solid #FEC4A7' : '1px solid #F4F4F4', weight: on ? '700' : '400'
+      };
+    });
+    return {
+      meals,
+      noPhoto: !this.state.photo,
+      hasPhoto: this.state.photo,
+      pickPhoto: () => this.setState({ photo: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>비슷한 기록 찾는 중</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FD6B22;text-decoration:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes tilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes peek{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,2px)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Detail.dc.html" aria-label="취소하고 뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">비슷한 기록 찾는 중</div>
+    <span></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 40px 24px 20px; display: flex; flex-direction: column; align-items: center">
+
+    <div role="progressbar" aria-label="비슷한 기록 찾기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="position: relative; width: 196px; height: 196px; border-radius: 50%; background: conic-gradient(from 0deg, #FFD3B5 0deg, #FF9A5C {{half}}, #FD6B22 {{deg}}, #F6F2EF {{deg}}); box-shadow: 0 14px 36px rgba(253,107,34,0.18); display: flex; align-items: center; justify-content: center">
+      <span aria-hidden="true" style="position: absolute; top: 0; left: 91px; width: 14px; height: 14px; border-radius: 50%; background: #FFD3B5"></span>
+      <span aria-hidden="true" style="position: absolute; inset: 0; transform: rotate({{deg}})"><span style="position: absolute; top: 0; left: 91px; width: 14px; height: 14px; border-radius: 50%; background: #FD6B22; box-shadow: 0 0 10px rgba(253,107,34,0.55)"></span></span>
+      <div style="position: relative; width: 168px; height: 168px; border-radius: 50%; background: radial-gradient(circle at 50% 28%, #FFFFFF 0%, #FFFFFF 45%, #FFF3EA 100%); box-shadow: inset 0 2px 10px rgba(253,107,34,0.10); display: flex; flex-direction: column; align-items: center; justify-content: center">
+        <svg width="116" height="76" viewBox="0 0 140 92" aria-hidden="true" style="overflow: visible">
+          <g style="transform-origin: 70px 30px; animation: tilt 3s ease-in-out infinite">
+            <rect x="40" y="6" width="60" height="48" rx="9" fill="#fff" stroke="#FEC4A7" stroke-width="2.5"></rect>
+            <circle cx="56" cy="20" r="5" fill="#FFD3B5"></circle>
+            <path d="M44 50 L60 33 L71 43 L80 36 L96 50 Z" fill="#FFE1D3"></path>
+          </g>
+          <g style="animation: bob 1.6s ease-in-out infinite">
+            <ellipse cx="19" cy="57" rx="7.5" ry="13" transform="rotate(22 19 57)" fill="#C98A5E"></ellipse>
+            <ellipse cx="49" cy="57" rx="7.5" ry="13" transform="rotate(-22 49 57)" fill="#C98A5E"></ellipse>
+            <ellipse cx="34" cy="64" rx="17" ry="15" fill="#F5D6B8"></ellipse>
+            <circle cx="29" cy="60" r="2.4" fill="#1B1D21"></circle><circle cx="40" cy="60" r="2.4" fill="#1B1D21"></circle>
+            <circle cx="29.8" cy="59.2" r="0.8" fill="#fff"></circle><circle cx="40.8" cy="59.2" r="0.8" fill="#fff"></circle>
+            <ellipse cx="34.5" cy="66.5" rx="3.2" ry="2.3" fill="#1B1D21"></ellipse>
+            <circle cx="23.5" cy="67" r="2.6" fill="#FFB4A0" opacity="0.75"></circle><circle cx="45.5" cy="67" r="2.6" fill="#FFB4A0" opacity="0.75"></circle>
+          </g>
+          <g style="animation: bob 1.6s ease-in-out 0.4s infinite">
+            <ellipse cx="91" cy="57" rx="7" ry="12" transform="rotate(20 91 57)" fill="#8C6A55"></ellipse>
+            <ellipse cx="121" cy="57" rx="7" ry="12" transform="rotate(-20 121 57)" fill="#8C6A55"></ellipse>
+            <ellipse cx="106" cy="64" rx="17" ry="15" fill="#fff" stroke="#EDE3DA" stroke-width="1.5"></ellipse>
+            <ellipse cx="111" cy="60" rx="6" ry="5" fill="#F1E4D8"></ellipse>
+            <circle cx="100" cy="60" r="2.4" fill="#1B1D21"></circle><circle cx="111" cy="60" r="2.4" fill="#1B1D21"></circle>
+            <circle cx="100.8" cy="59.2" r="0.8" fill="#fff"></circle><circle cx="111.8" cy="59.2" r="0.8" fill="#fff"></circle>
+            <ellipse cx="105.5" cy="66.5" rx="3.2" ry="2.3" fill="#1B1D21"></ellipse>
+            <circle cx="95" cy="67" r="2.6" fill="#FFB4A0" opacity="0.75"></circle><circle cx="117" cy="67" r="2.6" fill="#FFB4A0" opacity="0.75"></circle>
+          </g>
+          <g style="transform-origin: 96px 50px; animation: peek 2.4s ease-in-out infinite">
+            <line x1="93" y1="45" x2="100" y2="54" stroke="#1B1D21" stroke-width="3.5" stroke-linecap="round"></line>
+            <circle cx="87" cy="38" r="9" fill="rgba(255,255,255,0.55)" stroke="#1B1D21" stroke-width="3"></circle>
+            <path d="M83 35 q2 -3 5 -3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"></path>
+          </g>
+        </svg>
+        <span style="margin-top: 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; background: linear-gradient(180deg, #FF8A45, #E9560F); -webkit-background-clip: text; background-clip: text; color: transparent">{{pct}}<span style="font-size: 14px">%</span></span>
+        <span style="font-size: 11px; color: #76777A; margin-top: 3px">{{eta}}</span>
+      </div>
+    </div>
+
+    <h1 style="margin: 26px 0 0; font-size: 22px; font-weight: 700; text-align: center">{{headline}}</h1>
+    <p style="margin: 6px 0 0; font-size: 14px; color: #76777A; text-align: center; line-height: 1.6">노란색 구토 기록 18개와 사진 · 특징을 비교하고 있어요</p>
+
+    <div style="align-self: stretch; margin-top: 26px; background: #F7F7F8; border-radius: 18px; padding: 6px 16px">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{s.line}}">
+          <span style="width: 26px; height: 26px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: {{s.bg}}; color: #fff">
+            <sc-if value="{{s.done}}" hint-placeholder-val="{{false}}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </sc-if>
+            <sc-if value="{{s.active}}" hint-placeholder-val="{{false}}">
+              <span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.45); border-top-color: #fff; animation: spin 0.9s linear infinite"></span>
+            </sc-if>
+          </span>
+          <span style="flex: 1; min-width: 0; font-size: 15px; color: {{s.fg}}; font-weight: {{s.weight}}">{{s.label}}</span>
+          <span style="font-size: 12px; color: #76777A">{{s.detail}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <p style="margin: 16px 0 0; font-size: 12px; color: #A4A5A6; text-align: center">순위는 비슷한 정도이고, 확률이나 진단이 아니에요</p>
+  </div>
+
+  <div style="padding: 12px 20px 22px; background: #fff; display: flex; flex-direction: column; gap: 6px">
+    <sc-if value="{{finished}}" hint-placeholder-val="{{false}}">
+      <a href="Similar.dc.html" style="display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 14px; background: #FD6B22; color: #fff; font-size: 16px; font-weight: 700">결과 보기</a>
+    </sc-if>
+    <sc-if value="{{running}}" hint-placeholder-val="{{true}}">
+      <a href="Detail.dc.html" style="display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 14px; border: 1px solid #E8E8E9; color: #1B1D21; font-size: 15px; font-weight: 500">취소</a>
+    </sc-if>
+    <button onClick="{{replay}}" style="min-height: 40px; border: none; background: transparent; font-family: inherit; font-size: 13px; color: #76777A; cursor: pointer">시안 · 처음부터 다시 보기</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pct: 64 };
+  }
+  renderVals() {
+    const STEPS = [{"label": "사진을 비교용으로 바꾸는 중", "start": 0, "end": 20, "live": "1장", "head": "사진을 준비하고 있어요"}, {"label": "같은 색 기록과 비교하는 중", "start": 20, "end": 85, "live": "12 / 18개", "head": "예전 기록과 비교하고 있어요"}, {"label": "그 무렵 있었던 일 찾는 중", "start": 85, "end": 100, "live": "사료 · 병원", "head": "그 무렵 일을 찾고 있어요"}];
+    const pct = this.state.pct;
+    const steps = STEPS.map((st, i) => {
+      const done = pct >= st.end, active = !done && pct >= st.start;
+      return { label: st.label, detail: done ? '완료' : (active ? st.live : ''),
+        done, active, line: i < STEPS.length - 1 ? '1px solid #E8E8E9' : 'none',
+        bg: done ? '#4EBF67' : (active ? '#FD6B22' : '#D9D9D9'),
+        fg: done || active ? '#1B1D21' : '#A4A5A6', weight: active ? '700' : '500' };
+    });
+    const cur = STEPS.find((st) => pct < st.end) || STEPS[STEPS.length - 1];
+    const finished = pct >= 100;
+    const left = Math.max(0, Math.round((100 - pct) * 0.25));
+    return {
+      pct, deg: (pct * 3.6) + 'deg', half: (pct * 1.8) + 'deg', steps, finished, running: !finished,
+      headline: finished ? '비슷한 기록 3개를 찾았어요' : cur.head,
+      eta: finished ? '끝났어요' : '약 ' + left + '초 남음',
+      replay: () => {
+        if (this._t) clearInterval(this._t);
+        this.setState({ pct: 0 });
+        this._t = setInterval(() => {
+          const n = Math.min(100, this.state.pct + 2);
+          this.setState({ pct: n });
+          if (n >= 100) clearInterval(this._t);
+        }, 120);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

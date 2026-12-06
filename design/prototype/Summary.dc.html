@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>병원 제출용 요약</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Profile.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">병원 제출용 요약</div>
+    <span style="justify-self: end; display: flex"><span aria-hidden="true" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zM9.5 18.5a2.5 2.5 0 0 0 5 0z"></path></svg><span style="position: absolute; top: 10px; right: 11px; width: 7px; height: 7px; border-radius: 50%; background: #FD6B22; border: 1.5px solid #1B1D21"></span></span></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+
+    <div role="radiogroup" aria-label="기간" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #F4F4F4; border-radius: 14px; padding: 4px">
+      <sc-for list="{{ranges}}" as="r" hint-placeholder-count="4">
+        <button onClick="{{r.pick}}" role="radio" aria-checked="{{r.on}}" style="height: 40px; border-radius: 11px; font-family: inherit; font-size: 14px; cursor: pointer; background: {{r.bg}}; color: {{r.fg}}; border: {{r.border}}; font-weight: {{r.weight}}">{{r.label}}</button>
+      </sc-for>
+    </div>
+
+    <button onClick="{{togglePhotos}}" role="switch" aria-checked="{{photosAria}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; border: none; background: transparent; font-family: inherit; color: #1B1D21; cursor: pointer; padding: 0 4px; text-align: left">
+      <span style="flex: 1">
+        <span style="display: block; font-size: 15px">사진 크게 넣기</span>
+        <span style="display: block; font-size: 12px; color: #76777A">구토 사진 · 결과지를 기록 바로 아래에 크게</span>
+      </span>
+      <span style="width: 46px; height: 28px; border-radius: 999px; position: relative; flex: none; background: {{trackBg}}">
+        <span style="position: absolute; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); left: {{knobLeft}}"></span>
+      </span>
+    </button>
+
+    <div style="background: #F4F4F4; border-radius: 20px; padding: 14px">
+      <div style="font-size: 12px; font-weight: 500; color: #76777A; margin: 0 0 10px 4px">미리보기 · 이대로 이미지가 돼요</div>
+      <article aria-label="보고서 미리보기" style="background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(27,29,33,0.06)">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h1 style="margin: 0; font-size: 18px; font-weight: 700">토리 건강 기록</h1>
+          <span style="font-size: 11px; color: #76777A">2026. 11. 11</span>
+        </div>
+        <div style="font-size: 12px; color: #76777A; margin-top: 2px">{{period}}</div>
+        <div style="font-size: 13px; margin-top: 10px; line-height: 1.6">말티푸 · 여아 · 1살 7개월 · 5.6kg · 슬개골 1~2기</div>
+
+        <div style="height: 1px; background: #F1F1F2; margin: 14px 0 10px"></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <span style="font-size: 14px; font-weight: 700">기록</span>
+          <span style="font-size: 11px; color: #76777A">{{counts}}</span>
+        </div>
+        <sc-for list="{{rows}}" as="w" hint-placeholder-count="4">
+          <div style="padding: 8px 0">
+            <div style="display: flex; gap: 10px; align-items: flex-start">
+              <span style="width: 42px; flex: none; font-size: 12px; color: #76777A; padding-top: 1px">{{w.date}}</span>
+              <span style="flex: 1; min-width: 0">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{w.color}}"></span>{{w.title}}</span>
+                <span style="display: block; font-size: 12px; color: #76777A">{{w.sub}}</span>
+              </span>
+            </div>
+            <sc-if value="{{w.showPhoto}}" hint-placeholder-val="{{false}}">
+              <figure style="margin: 10px 0 4px">
+                <div role="img" aria-label="{{w.photoAlt}} (시안)" style="height: 190px; border-radius: 10px; background: {{w.thumb}}; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #76777A">{{w.photoAlt}}</div>
+                <figcaption style="font-size: 11px; color: #76777A; margin-top: 4px">{{w.date}} · {{w.photoAlt}}</figcaption>
+              </figure>
+            </sc-if>
+          </div>
+        </sc-for>
+
+        <div style="height: 1px; background: #F1F1F2; margin: 8px 0 10px"></div>
+        <div style="font-size: 14px; font-weight: 700; margin-bottom: 4px">평소 생활</div>
+        <sc-for list="{{life}}" as="l" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 12px">
+            <span style="color: #76777A">{{l.label}}</span><span style="font-weight: 500; text-align: right">{{l.value}}</span>
+          </div>
+        </sc-for>
+        <p style="margin: 12px 0 0; font-size: 10px; line-height: 1.5; color: #A4A5A6">보호자 기록을 정리한 자료이며 진단이 아니에요 · 그때도 그랬개</p>
+      </article>
+    </div>
+  </div>
+
+  <div style="padding: 12px 20px 18px; background: #fff; display: flex; gap: 8px">
+    <button style="flex: 1; height: 54px; border-radius: 14px; border: 1px solid #E8E8E9; background: #fff; font-family: inherit; font-size: 15px; font-weight: 500; color: #1B1D21; cursor: pointer">글로 복사</button>
+    <button style="flex: 2; height: 54px; border-radius: 14px; border: none; background: #FD6B22; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">이미지로 저장 · 공유</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { range: 1, photos: true };
+  }
+  renderVals() {
+    const R = [
+      { label: '7일', period: '최근 7일 · 11. 05 ~ 11. 11', counts: '건강 이상 1 · 병원 1',
+        life: [['산책', '주 3회 · 평균 30분'], ['컨디션', '좋음 5일 · 별로 1일'], ['체중', '5.6kg'], ['사료', 'A → B (11월 5일 변경)']] },
+      { label: '30일', period: '최근 30일 · 10. 13 ~ 11. 11', counts: '건강 이상 3 · 병원 2',
+        life: [['산책', '주 4회 · 평균 35분'], ['컨디션', '좋음 18일 · 별로 2일'], ['체중', '5.5 → 5.6kg'], ['사료', 'A → B (11월 5일 변경)']] },
+      { label: '90일', period: '최근 90일 · 08. 14 ~ 11. 11', counts: '건강 이상 6 · 병원 3',
+        life: [['산책', '주 5회 · 평균 40분'], ['컨디션', '좋음 51일 · 별로 4일'], ['체중', '5.4 → 5.6kg'], ['사료', '2번 변경 · 지금은 B']] },
+      { label: '전체', period: '전체 기록', counts: '건강 이상 9 · 병원 5',
+        life: [['산책', '주 5회 · 평균 38분'], ['컨디션', '별로 6일'], ['체중', '5.1 → 5.6kg'], ['사료', '3번 변경 · 지금은 B']] }
+    ];
+    const cur = R[this.state.range];
+    const ranges = R.map((r, i) => {
+      const on = this.state.range === i;
+      return { label: r.label, on: on ? 'true' : 'false', pick: () => this.setState({ range: i }),
+        bg: on ? '#fff' : 'transparent', fg: on ? '#FD6B22' : '#1B1D21',
+        border: on ? '1px solid #FEC4A7' : '1px solid transparent', weight: on ? '700' : '500' };
+    });
+    const rows = [
+      { date: '11. 11', title: '공복 구토', sub: '노란색 · 거품 있음 · 사료 B', color: '#FF4D4D', thumb: '#EFEFF1', photoAlt: '구토 사진' },
+      { date: '11. 08', title: 'OO동물병원 · 피검사', sub: '간 수치 조금 높음 · 2주 뒤 재검', color: '#3E8CFF', thumb: '#EAF2FF', photoAlt: '피검사 결과지' },
+      { date: '11. 05', title: '사료 변경 A → B', sub: '먹는 것', color: '#BA58FE', thumb: '', photoAlt: '' },
+      { date: '10. 03', title: 'OO동물병원', sub: '위장약 3일', color: '#3E8CFF', thumb: '', photoAlt: '' }
+    ].map((w) => ({ ...w, showPhoto: this.state.photos && !!w.photoAlt }));
+    const on = this.state.photos;
+    return {
+      ranges, rows, period: cur.period,
+      counts: cur.counts,
+      life: cur.life.map(([label, value]) => ({ label, value })),
+      photos: on, photosAria: on ? 'true' : 'false',
+      trackBg: on ? '#FD6B22' : '#D9D9D9', knobLeft: on ? '21px' : '3px',
+      togglePhotos: () => this.setState({ photos: !on })
+    };
+  }
+}
+</script>
+</body>
+</html>

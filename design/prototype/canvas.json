@@ -1,0 +1,298 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Add.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "2 + 기록하기",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Analysis.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "9 AI 분석 결과",
+      "w": 390,
+      "x": 470,
+      "y": 1084
+    },
+    "DesignSystem.dc.html": {
+      "h": 1540,
+      "radius": 28,
+      "title": "15 디자인 시스템",
+      "w": 1270,
+      "x": 3300,
+      "y": 0
+    },
+    "Detail.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "4 구토 기록 상세",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Hospital.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "3 병원 기록",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Login.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "14 로그인",
+      "w": 390,
+      "x": 2820,
+      "y": 1084
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "1 홈",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Pets.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "12 반려견 관리",
+      "w": 390,
+      "x": 1880,
+      "y": 1084
+    },
+    "Profile.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "6 토리",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Records.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "7 기록 탭 · 전체 기록",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Search.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "5 찾기 · 채팅 도우미",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Server.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "13 AI 서버 설정",
+      "w": 390,
+      "x": 2350,
+      "y": 1084
+    },
+    "Similar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "10 유사 기록 결과",
+      "w": 390,
+      "x": 940,
+      "y": 1084
+    },
+    "Summary.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "11 병원 제출용 요약",
+      "w": 390,
+      "x": 1410,
+      "y": 1084
+    },
+    "VomitForm.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "8 구토 기록 입력",
+      "w": 390,
+      "x": 0,
+      "y": 1084
+    },
+    "LoadingAI.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "8-1 AI 분석 중",
+      "w": 390,
+      "x": 1410,
+      "y": 2048
+    },
+    "LoadingSimilar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "4-1 비슷한 기록 찾는 중",
+      "w": 390,
+      "x": 1880,
+      "y": 2048
+    },
+    "FoodForm.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "2-1 먹는 것 기록",
+      "w": 390,
+      "x": 2350,
+      "y": 2048
+    },
+    "DailyForm.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "2-2 일상 기록",
+      "w": 390,
+      "x": 2820,
+      "y": 2048
+    },
+    "Notifications.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "16 알림",
+      "w": 390,
+      "x": 1410,
+      "y": 3012
+    },
+    "Prevention.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "17 예방 일정",
+      "w": 390,
+      "x": 1880,
+      "y": 3012
+    },
+    "Photos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "3-1 결과지 · 영수증 사진",
+      "w": 390,
+      "x": 2350,
+      "y": 3012
+    },
+    "Family.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "18 가족과 함께 기록",
+      "w": 390,
+      "x": 2820,
+      "y": 3012
+    },
+    "Report.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "19 월간 건강 리포트",
+      "w": 390,
+      "x": 0,
+      "y": 2048
+    },
+    "Widgets.dc.html": {
+      "h": 2620,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "20 홈 화면 위젯",
+      "w": 1270,
+      "x": 3300,
+      "y": 1640
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-11T13:35:00+09:00",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "title",
+    "rules",
+    "ai"
+  ],
+  "notes": {
+    "ai": {
+      "fill": "blue",
+      "size": 24,
+      "text": "AI가 들어가는 곳\n· 구토 사진 → 특징 제안 + 비슷한 과거 기록 (지금 기능)\n· 유사 기록에 '그 무렵 있었던 일' 연결 (사료 변경·병원)\n· 찾기 탭 채팅 도우미: 질문 → 검색 조건 → 실제 기록만 답변",
+      "w": 620,
+      "x": 700,
+      "y": 2048
+    },
+    "rules": {
+      "fill": "green",
+      "size": 24,
+      "text": "원칙\n1. 입구는 하나: 무엇을 기록하든 가운데 + 버튼\n2. 매일 쓰는 건 한 번 탭: 오늘 컨디션\n3. 선택 칸은 접어두기: 금액·검사·사진은 '더 입력하기'\n4. 사진은 원할 때만 펼치기\n5. 기록 종류는 색 점 하나로 구분\n6. 스타일: 어두운 상단 + 흰 시트, 주요 버튼·선택은 주황, 초록은 성공 표시만",
+      "w": 620,
+      "x": 0,
+      "y": 2048
+    },
+    "title": {
+      "kind": "title1",
+      "maxW": 3210,
+      "text": "그때도 그랬개 · 반려견 기록장",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Add.dc.html",
+    "Hospital.dc.html",
+    "Detail.dc.html",
+    "Search.dc.html",
+    "Profile.dc.html",
+    "Records.dc.html",
+    "VomitForm.dc.html",
+    "Analysis.dc.html",
+    "Similar.dc.html",
+    "Summary.dc.html",
+    "Pets.dc.html",
+    "Server.dc.html",
+    "Login.dc.html",
+    "DesignSystem.dc.html",
+    "LoadingAI.dc.html",
+    "LoadingSimilar.dc.html",
+    "FoodForm.dc.html",
+    "DailyForm.dc.html",
+    "Notifications.dc.html",
+    "Prevention.dc.html",
+    "Photos.dc.html",
+    "Family.dc.html",
+    "Report.dc.html",
+    "Widgets.dc.html"
+  ],
+  "pages": [],
+  "title": "그때도 그랬개 반려견 기록장 시안"
+}

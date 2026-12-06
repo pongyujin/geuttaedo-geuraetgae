@@ -1,0 +1,30 @@
+{
+  "name": "그때도 그랬개 · 따뜻한 노트",
+  "version": "2026-11-04",
+  "colors": {
+    "background": "#F9F8F6",
+    "surface": "#FFFFFF",
+    "textPrimary": "#303733",
+    "textSecondary": "#59635B",
+    "primary": "#5A7346",
+    "onPrimary": "#FFFFFF",
+    "accentText": "#50663E",
+    "selectionBackground": "#EDF0E2",
+    "divider": "#E9E8E3"
+  },
+  "typography": {
+    "fontFamily": "Pretendard or platform Korean sans-serif",
+    "pageTitle": {"size": 27, "weight": 650},
+    "sectionTitle": {"size": 19, "weight": 650},
+    "featureValue": {"size": 21, "weight": 650},
+    "body": {"size": 16, "weight": 400, "lineHeight": 1.7},
+    "label": {"size": 14, "weight": 400},
+    "helper": {"size": 13, "weight": 400},
+    "button": {"size": 16, "weight": 600}
+  },
+  "spacing": {"pageHorizontal": 24, "narrowPageHorizontal": 20, "sectionGap": 27, "gridGap": 10, "cardPadding": 16},
+  "radius": {"featureCard": 16, "memoCard": 17, "primaryButton": 20, "searchButton": 16, "sheetTop": 25},
+  "sizes": {"minimumTouchTarget": 44, "primaryButtonHeight": 54, "searchButtonHeight": 58},
+  "motionMs": {"press": 150, "page": 240, "sheet": 300, "confirmation": 340},
+  "notes": "Presentation reference only. Respect font scaling, reduced motion, real request lifecycle and existing data contracts. Do not create a feature or API enum from these tokens."
+}

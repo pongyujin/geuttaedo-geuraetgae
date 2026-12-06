@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>구토 기록 상세</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input:focus,textarea:focus{outline:none;border-color:#FD6B22 !important}
+a{color:#FD6B22;text-decoration:none}a:hover{color:#E0571A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1D21; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; color: #1B1D21; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 26px 8px 18px; color: #fff">
+    <a href="Main.dc.html" aria-label="뒤로" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="text-align: center; font-size: 18px; font-weight: 700; color: #fff">기록 상세</div>
+    <span style="justify-self: end; display: flex"><a href="VomitForm.dc.html" style="color: #fff; font-size: 15px; font-weight: 500; padding: 10px 8px">수정</a></span>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 22px">
+
+    <div>
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #E03A3A; background: #FFEDED; border-radius: 999px; padding: 3px 10px">건강 이상 · 구토</div>
+      <h1 style="margin: 8px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.5px">11월 11일, 공복 구토</h1>
+      <div style="font-size: 14px; color: #76777A; margin-top: 2px">오전 8:20 · 토리</div>
+    </div>
+
+    <sc-if value="{{noPhoto}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; align-items: center; gap: 8px; background: #F7F7F8; border-radius: 16px; padding: 4px 12px 4px 16px">
+        <span style="flex: 1; font-size: 13px; color: #76777A">사진을 더하면 비슷한 기록을 찾을 수 있어요</span>
+        <a href="VomitForm.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 700">사진 추가</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{photoClosed}}" hint-placeholder-val="{{true}}">
+      <button onClick="{{togglePhoto}}" aria-expanded="false" style="min-height: 52px; border-radius: 16px; border: 1px solid #E8E8E9; background: #F4F4F4; font-family: inherit; color: #1B1D21; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 0 16px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#76777A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20 16l-5-5-8 8"></path></svg>
+        <span style="flex: 1; text-align: left">사진 보기</span>
+        <span style="font-size: 13px; color: #FD6B22">펼치기</span>
+      </button>
+    </sc-if>
+    <sc-if value="{{photoOpen}}" hint-placeholder-val="{{false}}">
+      <div>
+        <div role="img" aria-label="구토 사진 자리 (시안)" style="height: 190px; border-radius: 16px; background: #EFEFF1; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #76777A">사진 (시안에서는 비워둠)</div>
+        <div style="display: flex; justify-content: flex-end"><button onClick="{{togglePhoto}}" style="min-height: 44px; border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 700; color: #FD6B22; cursor: pointer">사진 접기</button></div>
+      </div>
+    </sc-if>
+
+    <section>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">관찰 특징</h2>
+        <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{true}}"><a href="Analysis.dc.html" style="font-size: 13px; font-weight: 500">AI 제안 · 고치기</a></sc-if>
+      </div>
+      <div style="display: flex; background: #F7F7F8; border-radius: 16px">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 2px">
+          <span style="font-size: 12px; color: #76777A">색상</span>
+          <span style="display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 700"><sc-if value="{{hasPhoto}}" hint-placeholder-val="{{true}}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #E5C565"></span></sc-if>{{f.color}}</span>
+        </div>
+        <span aria-hidden="true" style="width: 1px; align-self: stretch; margin: 14px 0; background: #E8E8E9"></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 2px">
+          <span style="font-size: 12px; color: #76777A">거품</span>
+          <span style="display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 700">{{f.foam}}</span>
+        </div>
+        <span aria-hidden="true" style="width: 1px; align-self: stretch; margin: 14px 0; background: #E8E8E9"></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 2px">
+          <span style="font-size: 12px; color: #76777A">고형물</span>
+          <span style="display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 700">{{f.solid}}</span>
+        </div>
+        <span aria-hidden="true" style="width: 1px; align-self: stretch; margin: 14px 0; background: #E8E8E9"></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 2px">
+          <span style="font-size: 12px; color: #76777A">붉은 영역</span>
+          <span style="display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 700">{{f.red}}</span>
+        </div>
+      </div>
+    </section>
+
+    <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{true}}">
+    <section style="background: #fff; border: 1px solid #E8E8E9; border-radius: 18px; padding: 16px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FD6B22" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">비슷했던 과거 기록</h2>
+      </div>
+      <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px">
+        <span style="font-size: 12px; font-weight: 700; color: #76777A; background: #F4F4F4; border-radius: 999px; padding: 2px 9px">1위</span>
+        <span style="font-size: 16px; font-weight: 700">10월 2일 공복 구토</span>
+      </div>
+      <div style="font-size: 13px; color: #76777A; margin-top: 4px">노란색 · 거품 있음 · 같은 색 기록 중 가장 비슷해요</div>
+
+      <div style="margin-top: 14px; background: #F7F7F8; border-radius: 14px; padding: 12px 14px">
+        <div style="font-size: 14px; font-weight: 700; margin-bottom: 8px">그 무렵 있었던 일</div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; gap: 10px; align-items: flex-start">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: #BA58FE; margin-top: 7px; flex: none"></span>
+            <span style="font-size: 14px; line-height: 1.5"><b>3일 전</b> · 사료를 A에서 B로 바꿈</span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: flex-start">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: #3E8CFF; margin-top: 7px; flex: none"></span>
+            <span style="font-size: 14px; line-height: 1.5"><b>다음 날</b> · OO동물병원 · 위장약 3일</span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: flex-start">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: #4EBF67; margin-top: 7px; flex: none"></span>
+            <span style="font-size: 14px; line-height: 1.5"><b>4일 뒤</b> · 컨디션 좋음으로 회복</span>
+          </div>
+        </div>
+      </div>
+
+
+      <a href="LoadingSimilar.dc.html" style="margin-top: 14px; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; background: #FD6B22; color: #fff; font-size: 15px; font-weight: 700">비슷한 기록 3개 모두 보기</a>
+    </section>
+    </sc-if>
+
+    <section>
+      <h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">앞뒤로 있었던 일 <span style="font-size: 13px; font-weight: 400; color: #76777A">3일 전 ~ 3일 뒤</span></h2>
+      <div>
+        <div style="display: flex">
+          <div style="width: 58px; flex: none"><div style="font-size: 13px; font-weight: 700; color: #1B1D21">3일 전</div><div style="font-size: 12px; color: #76777A">11.20</div></div>
+          <div style="width: 22px; flex: none; display: flex; flex-direction: column; align-items: center"><span style="width: 2px; height: 7px; background: transparent"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BA58FE;  flex: none"></span><span style="width: 2px; flex: 1; background: #E8E8E9"></span></div>
+          <div style="flex: 1; margin-left: 8px"><div style="background: #F6EAFF; border-radius: 10px; padding: 6px 10px; margin-bottom: 8px"><div style="font-size: 15px; font-weight: 700; color: #1B1D21">사료 변경</div><div style="font-size: 13px; color: #76777A">사료 A → 사료 B</div></div></div>
+        </div>
+        <div style="display: flex">
+          <div style="width: 58px; flex: none"><div style="font-size: 13px; font-weight: 700; color: #1B1D21">전날</div><div style="font-size: 12px; color: #76777A">11.22</div></div>
+          <div style="width: 22px; flex: none; display: flex; flex-direction: column; align-items: center"><span style="width: 2px; height: 7px; background: #E8E8E9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #4EBF67;  flex: none"></span><span style="width: 2px; flex: 1; background: #E8E8E9"></span></div>
+          <div style="flex: 1; margin-left: 8px"><div style="padding-bottom: 14px"><div style="font-size: 15px; font-weight: 500; color: #1B1D21">컨디션 별로</div><div style="font-size: 13px; color: #76777A">평소보다 덜 먹음</div></div></div>
+        </div>
+        <div style="display: flex">
+          <div style="width: 58px; flex: none"><div style="font-size: 13px; font-weight: 700; color: #E03A3A">이날</div><div style="font-size: 12px; color: #76777A">11.23</div></div>
+          <div style="width: 22px; flex: none; display: flex; flex-direction: column; align-items: center"><span style="width: 2px; height: 7px; background: #E8E8E9"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF4D4D; border: 3px solid #FFEDED; box-sizing: content-box; flex: none"></span><span style="width: 2px; flex: 1; background: #E8E8E9"></span></div>
+          <div style="flex: 1; margin-left: 8px"><div style="padding-bottom: 14px"><div style="font-size: 15px; font-weight: 700; color: #E03A3A">이 기록 · 공복 구토</div><div style="font-size: 13px; color: #76777A">노란색 · 거품</div></div></div>
+        </div>
+        <div style="display: flex">
+          <div style="width: 58px; flex: none"><div style="font-size: 13px; font-weight: 700; color: #1B1D21">다음 날</div><div style="font-size: 12px; color: #76777A">11.24</div></div>
+          <div style="width: 22px; flex: none; display: flex; flex-direction: column; align-items: center"><span style="width: 2px; height: 7px; background: #E8E8E9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3E8CFF;  flex: none"></span><span style="width: 2px; flex: 1; background: transparent"></span></div>
+          <div style="flex: 1; margin-left: 8px"><div style="padding-bottom: 14px"><div style="font-size: 15px; font-weight: 500; color: #1B1D21">동물병원 진료</div><div style="font-size: 13px; color: #76777A">위장약 3일분 · 45,000원</div></div></div>
+        </div>
+      </div>
+      <div style="font-size: 13px; color: #76777A; margin-top: 8px">기록한 순서만 보여줘요. 원인을 뜻하지는 않아요.</div>
+    </section>
+
+    <section>
+      <h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">당시 상황</h2>
+      <div style="background: #fff; border: 1px solid #E8E8E9; border-radius: 16px; padding: 6px 16px">
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F1F1F2; font-size: 15px"><span style="color: #76777A">식사 상태</span><b>공복</b></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 15px"><span style="color: #76777A">최근 음식</span><b>사료 B</b></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">보호자 메모</h2>
+      <div style="background: #fff; border: 1px solid #E8E8E9; border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.75">아침 먹기 전 한 번. 이후 물은 잘 마심.</div>
+    </section>
+
+    <div style="display: flex; gap: 8px">
+      <a href="VomitForm.dc.html" style="flex: 3; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 18px; background: #fff; border: 1px solid #E8E8E9; color: #1B1D21; font-size: 15px; font-weight: 500">기록 수정하기</a>
+      <button onClick="{{askDelete}}" style="flex: 2; min-height: 52px; border-radius: 18px; background: #fff; border: 1px solid #E8E8E9; color: #FF3D00; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">삭제</button>
+    </div>
+    <sc-if value="{{confirmDelete}}" hint-placeholder-val="{{false}}">
+      <div role="alertdialog" aria-label="삭제 확인" style="background: #fff; border: 1.5px solid #FF3D00; border-radius: 16px; padding: 14px 16px">
+        <div style="font-size: 15px; font-weight: 700">이 기록을 삭제할까요?</div>
+        <div style="font-size: 13px; color: #76777A; margin-top: 2px">기록과 사진이 함께 삭제돼요</div>
+        <div style="display: flex; gap: 8px; margin-top: 12px">
+          <button onClick="{{askDelete}}" style="flex: 1; min-height: 46px; border-radius: 14px; border: 1px solid #E8E8E9; background: #fff; font-family: inherit; font-size: 14px; cursor: pointer; color: #1B1D21">취소</button>
+          <a href="Records.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 14px; background: #FF3D00; color: #fff; font-size: 14px; font-weight: 700">삭제</a>
+        </div>
+      </div>
+    </sc-if>
+    <a href="Records.dc.html" style="align-self: center; font-size: 14px; font-weight: 500; padding: 10px">← 기록 목록으로</a>
+    <p style="margin: 0; font-size: 13px; color: #76777A; text-align: center">AI 결과와 비교는 진단이 아닌 기록을 돕는 참고 정보예요</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // noPhoto를 true로 바꾸면 사진 없이 저장한 기록의 모습
+    this.state = { photo: false, del: false, noPhoto: false };
+  }
+  renderVals() {
+    const noPhoto = this.state.noPhoto;
+    return {
+      noPhoto,
+      hasPhoto: !noPhoto,
+      f: noPhoto
+        ? { color: '미확인', foam: '미확인', solid: '미확인', red: '미확인' }
+        : { color: '노란색', foam: '있음', solid: '없음', red: '없음' },
+      photoOpen: !noPhoto && this.state.photo,
+      photoClosed: !noPhoto && !this.state.photo,
+      togglePhoto: () => this.setState({ photo: !this.state.photo }),
+      confirmDelete: this.state.del,
+      askDelete: () => this.setState({ del: !this.state.del })
+    };
+  }
+}
+</script>
+</body>
+</html>
